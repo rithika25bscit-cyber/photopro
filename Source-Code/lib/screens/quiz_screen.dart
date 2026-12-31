@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/photora_data.dart';
@@ -26,7 +27,10 @@ class _QuizScreenState extends State<QuizScreen> {
   int _currentIndex = 0;
   int? _selectedOption;
   int _score = 0;
+  int _streak = 0;
+  int _bestStreak = 0;
   bool _finished = false;
+  final Map<int, int> _selectedAnswers = {};
   final Set<int> _expandedMyths = {};
   final Set<int> _revealedMyths = {};
 
@@ -49,8 +53,13 @@ class _QuizScreenState extends State<QuizScreen> {
     final question = PhotoraData.quizQuestions[_currentIndex];
     setState(() {
       _selectedOption = index;
+      _selectedAnswers[_currentIndex] = index;
       if (index == question.correctIndex) {
         _score++;
+        _streak++;
+        if (_streak > _bestStreak) _bestStreak = _streak;
+      } else {
+        _streak = 0;
       }
     });
   }
@@ -74,8 +83,27 @@ class _QuizScreenState extends State<QuizScreen> {
       _currentIndex = 0;
       _selectedOption = null;
       _score = 0;
+      _streak = 0;
+      _bestStreak = 0;
+      _selectedAnswers.clear();
       _finished = false;
     });
+  }
+
+  void _shareScore() {
+    final total = PhotoraData.quizQuestions.length;
+    final percent = (_score / total * 100).round();
+    final msg =
+        '📸 I scored $_score/$total ($percent%) on the Photora India Photography Law Quiz!\n'
+        'Best Streak: $_bestStreak 🔥 | High Score: ${widget.highScore}/$total\n'
+        'Test your legal awareness on Photora!';
+    Clipboard.setData(ClipboardData(text: msg));
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Quiz score copied — ready to share!'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
   }
 
   @override
@@ -172,11 +200,29 @@ class _QuizScreenState extends State<QuizScreen> {
               style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w800),
             ),
             const Spacer(),
+            if (_streak >= 2) ...[
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                margin: const EdgeInsets.only(right: 8),
+                decoration: BoxDecoration(
+                  color: PhotoraColors.sunsetOrange.withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(999),
+                ),
+                child: Text(
+                  '🔥 $_streak streak',
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w900,
+                    color: PhotoraColors.sunsetOrange,
+                  ),
+                ),
+              ),
+            ],
             Text(
               'Score: $_score',
               style: textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w800,
-                color: PhotoraColors.royalIndigo,
+                color: PhotoraColors.electricPurple,
               ),
             ),
           ],
@@ -328,60 +374,168 @@ class _QuizScreenState extends State<QuizScreen> {
 
   Widget _buildResultCard(TextTheme textTheme) {
     final total = PhotoraData.quizQuestions.length;
+    final wrong = total - _score;
     final percent = (_score / total * 100).round();
     final title = percent >= 80
         ? 'Legal Lens Pro!'
         : percent >= 50
             ? 'Street Smart Shooter!'
             : 'Great Start — Keep Exploring!';
+    final colorScheme = Theme.of(context).colorScheme;
 
-    return GradientCard(
-      colors: const [PhotoraColors.peacockTeal, PhotoraColors.royalIndigo, PhotoraColors.lotusPink],
-      padding: const EdgeInsets.all(28),
-      child: Column(
-        children: [
-          const Icon(Icons.emoji_events_rounded, color: PhotoraColors.marigold, size: 64),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 24,
-              fontWeight: FontWeight.w900,
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        GradientCard(
+          colors: PhotoraColors.heroGradient,
+          padding: const EdgeInsets.all(26),
+          child: Column(
+            children: [
+              const Icon(Icons.emoji_events_rounded, color: PhotoraColors.marigold, size: 62),
+              const SizedBox(height: 10),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '$_score / $total ($percent%)',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 38,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _ResultChip(label: '$_score Correct', icon: Icons.check_circle_rounded),
+                  const SizedBox(width: 8),
+                  _ResultChip(label: '$wrong Wrong', icon: Icons.cancel_rounded),
+                  const SizedBox(width: 8),
+                  _ResultChip(label: '$_bestStreak Streak', icon: Icons.local_fire_department_rounded),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'High Score: ${widget.highScore}/$total',
+                style: TextStyle(
+                  color: Colors.white.withValues(alpha: 0.92),
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                alignment: WrapAlignment.center,
+                children: [
+                  FilledButton.icon(
+                    onPressed: _restartQuiz,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      foregroundColor: PhotoraColors.electricPurple,
+                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 13),
+                    ),
+                    icon: const Icon(Icons.replay_rounded),
+                    label: const Text('Play Again', style: TextStyle(fontWeight: FontWeight.w800)),
+                  ),
+                  OutlinedButton.icon(
+                    onPressed: _shareScore,
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      side: BorderSide(color: Colors.white.withValues(alpha: 0.78)),
+                      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 13),
+                    ),
+                    icon: const Icon(Icons.share_rounded, size: 18),
+                    label: const Text('Share Score', style: TextStyle(fontWeight: FontWeight.w700)),
+                  ),
+                ],
+              ),
+            ],
           ),
-          const SizedBox(height: 10),
-          Text(
-            '$_score / $total ($percent%)',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 38,
-              fontWeight: FontWeight.w900,
+        ),
+        const SizedBox(height: 22),
+        Text(
+          'Answer Review ($total Questions)',
+          style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
+        ),
+        const SizedBox(height: 10),
+        ...List.generate(total, (i) {
+          final q = PhotoraData.quizQuestions[i];
+          final picked = _selectedAnswers[i];
+          final isCorrect = picked == q.correctIndex;
+          final badgeColor = isCorrect
+              ? PhotoraColors.emeraldSafe
+              : PhotoraColors.crimsonRestricted;
+
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: GlassSurface(
+              borderRadius: 20,
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(
+                        isCorrect ? Icons.check_circle_rounded : Icons.cancel_rounded,
+                        size: 18,
+                        color: badgeColor,
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        'Q${i + 1} • ${isCorrect ? 'Correct' : 'Incorrect'}',
+                        style: textTheme.labelSmall?.copyWith(
+                          color: badgeColor,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    q.question,
+                    style: textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Answer: ${q.options[q.correctIndex]}',
+                    style: textTheme.bodySmall?.copyWith(
+                      color: PhotoraColors.emeraldSafe,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    q.explanation,
+                    style: textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                      height: 1.4,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    q.citation,
+                    style: textTheme.labelSmall?.copyWith(
+                      color: PhotoraColors.electricPurple,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Best Score: ${widget.highScore}/$total',
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.9),
-              fontSize: 14,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 22),
-          FilledButton.icon(
-            onPressed: _restartQuiz,
-            style: FilledButton.styleFrom(
-              backgroundColor: Colors.white,
-              foregroundColor: PhotoraColors.royalIndigo,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-            ),
-            icon: const Icon(Icons.replay_rounded),
-            label: const Text('Play Again', style: TextStyle(fontWeight: FontWeight.w800)),
-          ),
-        ],
-      ),
+          );
+        }),
+      ],
     );
   }
 
@@ -592,5 +746,41 @@ class _QuizScreenState extends State<QuizScreen> {
         );
       }),
     ];
+  }
+}
+
+class _ResultChip extends StatelessWidget {
+  const _ResultChip({
+    required this.label,
+    required this.icon,
+  });
+
+  final String label;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.2),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 13, color: Colors.white),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 11,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
