@@ -5,9 +5,11 @@ import 'package:photora/data/photora_data.dart';
 import 'package:photora/data/real_life_situations.dart';
 import 'package:photora/models/law_topic.dart';
 import 'package:photora/models/scenario_check.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   testWidgets('Photora flows from splash to login, guest, and main tabs', (tester) async {
+    SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const PhotoraApp());
     expect(find.text('Photora'), findsOneWidget);
     expect(find.text('Skip'), findsOneWidget);
@@ -18,10 +20,14 @@ void main() {
     expect(find.text('Welcome back!'), findsOneWidget);
     expect(find.text('Continue as Guest'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Continue as Guest'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Continue as Guest'));
     await tester.pumpAndSettle();
 
     expect(find.text('Explore as Guest'), findsOneWidget);
+    await tester.ensureVisible(find.text('Enter Photora as Guest'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Enter Photora as Guest'));
     await tester.pumpAndSettle();
 
