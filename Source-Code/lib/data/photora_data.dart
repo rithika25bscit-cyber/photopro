@@ -8,14 +8,12 @@ import '../theme/app_theme.dart';
 abstract final class PhotoraData {
   static const List<String> lawCategories = [
     'All',
-    'Constitution',
-    'Public Spaces',
-    'Heritage',
-    'Security',
-    'Drones',
-    'Transit',
+    'Street',
+    'Public Events',
     'Privacy',
-    'Copyright',
+    'Social Media',
+    'Restrictions',
+    'Commercial',
   ];
 
   static const List<LawByte> lawBytes = [
@@ -659,6 +657,48 @@ abstract final class PhotoraData {
       fact:
           'False. Calm, polite communication and carrying valid ID/permits resolves most stops peacefully and safely.',
       citation: 'Best Practice Guide',
+    ),
+    MythItem(
+      myth: '“You can take close-up photos of children in parks without asking.”',
+      fact:
+          'False. Children have heightened privacy and safety protections. Always ask a parent, guardian, or teacher before photographing identifiable minors.',
+      citation: 'POCSO Principles & Art. 21',
+    ),
+    MythItem(
+      myth: '“Filming airport security lanes and X-ray monitors is totally fine.”',
+      fact:
+          'False. BCAS and CISF rules strictly prohibit photography at frisking booths, X-ray baggage monitors, immigration, and customs lanes.',
+      citation: 'BCAS / CISF Aviation Security Rules',
+    ),
+    MythItem(
+      myth: '“Every city Metro lets you shoot reels freely on platforms.”',
+      fact:
+          'False. Most Indian Metro systems ban photography and filming on platforms and inside trains without formal written permission.',
+      citation: 'Metro Rail Security Guidelines',
+    ),
+    MythItem(
+      myth: '“Hospital wards are public places, so anyone can film patients.”',
+      fact:
+          'False. Hospitals protect patient confidentiality and dignity under Article 21. Never record patients, ICUs, or medical charts without approval.',
+      citation: 'Art. 21 — Patient Privacy Norms',
+    ),
+    MythItem(
+      myth: '“Snapping a photo of your EVM screen inside a polling booth is harmless.”',
+      fact:
+          'False. Election secrecy rules strictly forbid taking photos inside voting booths. Take your inked-finger selfie outside the centre instead!',
+      citation: 'Election Commission Secrecy Norms',
+    ),
+    MythItem(
+      myth: '“Tagging a photographer lets me repost their work without permission.”',
+      fact:
+          'False. Credit alone is not a license. Under the Copyright Act, always ask permission or use properly licensed images before reposting.',
+      citation: 'Copyright Act, 1957',
+    ),
+    MythItem(
+      myth: '“Sharing exact GPS pins of rare wildlife helps other photographers.”',
+      fact:
+          'False. Live GPS coordinates help poachers track endangered species. Strip location metadata before posting rare wildlife photos online.',
+      citation: 'Wild Life (Protection) Act Ethics',
     ),
   ];
 

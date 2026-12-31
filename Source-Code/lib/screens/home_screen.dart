@@ -10,9 +10,10 @@ import '../widgets/law_detail_sheet.dart';
 import '../widgets/status_badge.dart';
 
 class _CategoryMeta {
-  const _CategoryMeta(this.name, this.icon, this.colors);
+  const _CategoryMeta(this.name, this.subtitle, this.icon, this.colors);
 
   final String name;
+  final String subtitle;
   final IconData icon;
   final List<Color> colors;
 }
@@ -72,14 +73,42 @@ class _HomeScreenState extends State<HomeScreen> {
   int _byteIndex = 0;
 
   static const List<_CategoryMeta> _categories = [
-    _CategoryMeta('Constitution', Icons.gavel_rounded, [PhotoraColors.royalIndigo, Color(0xFF8338EC)]),
-    _CategoryMeta('Public Spaces', Icons.storefront_rounded, [PhotoraColors.emeraldSafe, PhotoraColors.peacockTeal]),
-    _CategoryMeta('Heritage', Icons.account_balance_rounded, [PhotoraColors.saffron, PhotoraColors.marigold]),
-    _CategoryMeta('Security', Icons.shield_rounded, [PhotoraColors.crimsonRestricted, Color(0xFFFF6B6B)]),
-    _CategoryMeta('Drones', Icons.flight_rounded, [PhotoraColors.peacockTeal, Color(0xFF0088A9)]),
-    _CategoryMeta('Transit', Icons.train_rounded, [PhotoraColors.amberCaution, PhotoraColors.saffron]),
-    _CategoryMeta('Privacy', Icons.privacy_tip_rounded, [PhotoraColors.lotusPink, PhotoraColors.royalIndigo]),
-    _CategoryMeta('Copyright', Icons.copyright_rounded, [Color(0xFF3A86FF), PhotoraColors.royalIndigo]),
+    _CategoryMeta(
+      'Street',
+      'Markets, roads & city life',
+      Icons.storefront_rounded,
+      [PhotoraColors.emeraldSafe, PhotoraColors.peacockTeal],
+    ),
+    _CategoryMeta(
+      'Public Events',
+      'Festivals, parades & gatherings',
+      Icons.celebration_rounded,
+      [PhotoraColors.sunsetOrange, PhotoraColors.marigold],
+    ),
+    _CategoryMeta(
+      'Privacy',
+      'Consent, portraits & minors',
+      Icons.privacy_tip_rounded,
+      [PhotoraColors.neonPink, PhotoraColors.electricPurple],
+    ),
+    _CategoryMeta(
+      'Social Media',
+      'Reels, credits & online safety',
+      Icons.share_rounded,
+      [PhotoraColors.oceanBlue, PhotoraColors.peacockTeal],
+    ),
+    _CategoryMeta(
+      'Restrictions',
+      'Airports, hospitals & defence',
+      Icons.shield_rounded,
+      [PhotoraColors.crimsonRestricted, PhotoraColors.neonPink],
+    ),
+    _CategoryMeta(
+      'Commercial',
+      'Ads, brands & paid shoots',
+      Icons.business_center_rounded,
+      [PhotoraColors.electricPurple, PhotoraColors.oceanBlue],
+    ),
   ];
 
   static const List<_TipCardData> _proTips = [
@@ -526,11 +555,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
           const SizedBox(height: 22),
 
-          // Categories Carousel
+          // 6 Colourful Categories Grid
           Row(
             children: [
               Text(
-                'Browse Categories',
+                '6 Colourful Categories',
                 style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
               ),
               const Spacer(),
@@ -540,51 +569,76 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 6),
-          SizedBox(
-            height: 106,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: _categories.length,
-              separatorBuilder: (_, _) => const SizedBox(width: 10),
-              itemBuilder: (context, index) {
-                final cat = _categories[index];
-                return SizedBox(
-                  width: 104,
-                  child: GradientCard(
-                    colors: cat.colors,
-                    borderRadius: 20,
-                    padding: const EdgeInsets.all(12),
-                    onTap: () => widget.onOpenLawsWithCategory(cat.name),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          const SizedBox(height: 8),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: _categories.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 1.48,
+            ),
+            itemBuilder: (context, index) {
+              final cat = _categories[index];
+              return GradientCard(
+                colors: cat.colors,
+                borderRadius: 22,
+                padding: const EdgeInsets.all(14),
+                onTap: () => widget.onOpenLawsWithCategory(cat.name),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.all(7),
+                          padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.22),
-                            borderRadius: BorderRadius.circular(11),
+                            color: Colors.white.withValues(alpha: 0.24),
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Icon(cat.icon, color: Colors.white, size: 18),
+                          child: Icon(cat.icon, color: Colors.white, size: 19),
                         ),
+                        const Spacer(),
+                        Icon(
+                          Icons.arrow_forward_rounded,
+                          color: Colors.white.withValues(alpha: 0.85),
+                          size: 17,
+                        ),
+                      ],
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Text(
                           cat.name,
-                          maxLines: 2,
+                          maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w800,
-                            height: 1.15,
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w900,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          cat.subtitle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: Colors.white.withValues(alpha: 0.88),
+                            fontSize: 11,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
                       ],
                     ),
-                  ),
-                );
-              },
-            ),
+                  ],
+                ),
+              );
+            },
           ),
 
           const SizedBox(height: 22),

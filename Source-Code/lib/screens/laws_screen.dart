@@ -54,10 +54,50 @@ class _LawsScreenState extends State<LawsScreen> {
     super.dispose();
   }
 
+  bool _matchesCategory(LawTopic topic, String selected) {
+    if (selected == 'All') return true;
+    final tags = topic.tags;
+    switch (selected) {
+      case 'Street':
+        return topic.category == 'Public Spaces' ||
+            topic.category == 'Constitution' ||
+            tags.contains('street') ||
+            tags.contains('market');
+      case 'Public Events':
+        return tags.contains('festival') ||
+            tags.contains('public') ||
+            topic.id == 'art-19-expression' ||
+            topic.id == 'streets-markets' ||
+            topic.id == 'police-public-servants';
+      case 'Privacy':
+        return topic.category == 'Privacy' ||
+            topic.status == LegalStatus.consentRequired ||
+            tags.contains('privacy');
+      case 'Social Media':
+        return topic.id == 'it-act-voyeurism' ||
+            topic.id == 'copyright-panorama' ||
+            topic.id == 'art-21-privacy' ||
+            tags.contains('cybercrime') ||
+            tags.contains('copyright');
+      case 'Restrictions':
+        return topic.status == LegalStatus.restricted ||
+            topic.category == 'Security' ||
+            topic.category == 'Transit';
+      case 'Commercial':
+        return tags.contains('commercial') ||
+            tags.contains('permit') ||
+            topic.id == 'asi-monuments' ||
+            topic.id == 'copyright-panorama' ||
+            topic.id == 'drones-dgca';
+      default:
+        return topic.category == selected;
+    }
+  }
+
   List<LawTopic> get _filteredTopics {
     final query = _searchController.text.trim().toLowerCase();
     return PhotoraData.lawTopics.where((topic) {
-      final matchesCategory = _selectedCategory == 'All' || topic.category == _selectedCategory;
+      final matchesCategory = _matchesCategory(topic, _selectedCategory);
       final matchesStatus = _selectedStatus == null || topic.status == _selectedStatus;
       final matchesQuery = query.isEmpty ||
           topic.title.toLowerCase().contains(query) ||
