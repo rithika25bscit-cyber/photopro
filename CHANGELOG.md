@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [06ee47b] - 2026-12-31 13:09:30 IST
+
+- **Progression**: `db997bd` --> `df01222` --> `06ee47b`
+- **Old Commit Hash**: `db997bd`
+- **New Commit Hash**: `06ee47b`
+- **Timestamp (IST)**: `2026-12-31 13:09:30 IST`
+- **Commit Message**: `feat(game): add What Would You Do scenario-based learning game`
+
+### Progression Summary
+Created `WhatWouldYouDoGame` (`Source-Code/lib/widgets/what_would_you_do_game.dart`) with 8 realistic Indian photography decision scenarios (vendor deletion request, mall security, airport CISF check, children in park, drone near fort, road accident ethics, commercial billboard release, and police barricade).
+Each choice awards graduated points (**+10 Best**, **+4 Risky**, **0 Wrong**) with instant color-coded feedback and legal citations, finishing with a rank badge (`Responsible Pro!`, `Aware Explorer!`) and **Share Score** clipboard copy.
+Integrated as the 4th segment (`Quiz` | `Myths` | `Game` | `WWYD`) inside `QuizScreen`'s `SegmentedButton`.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All game components and QuizScreen wiring were added inside `Source-Code/lib/`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
 ## [db997bd] - 2026-12-31 13:08:00 IST
 
 - **Progression**: `6285c98` --> `d4db694` --> `db997bd`
