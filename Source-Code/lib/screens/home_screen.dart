@@ -71,7 +71,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 14, 18, 28),
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 108),
         children: [
           Row(
             children: [
@@ -120,11 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 18),
           GradientCard(
-            colors: const [
-              PhotoraColors.royalIndigo,
-              Color(0xFF9C27B0),
-              PhotoraColors.saffron,
-            ],
+            colors: PhotoraColors.auroraHero,
             padding: const EdgeInsets.all(22),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -83,7 +83,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 108),
         children: [
           Row(
             children: [

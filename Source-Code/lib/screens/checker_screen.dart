@@ -55,7 +55,7 @@ class _CheckerScreenState extends State<CheckerScreen> {
 
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
+        padding: const EdgeInsets.fromLTRB(18, 16, 18, 108),
         children: [
           Text(
             'Can I Shoot Here?',

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'models/law_topic.dart';
@@ -14,6 +16,7 @@ import 'screens/splash_screen.dart';
 import 'screens/toolkit_screen.dart';
 import 'services/storage_service.dart';
 import 'theme/app_theme.dart';
+import 'widgets/glass_container.dart';
 
 class PhotoraApp extends StatefulWidget {
   const PhotoraApp({super.key});
@@ -29,7 +32,7 @@ class _PhotoraAppState extends State<PhotoraApp> {
   _AuthPage _authPage = _AuthPage.login;
   UserSession? _session;
   int _selectedIndex = 0;
-  bool _isDarkMode = false;
+  bool _isDarkMode = true;
   bool _showQuizFirst = true;
   LegalStatus? _lawsStatusFilter;
   Set<String> _bookmarks = {};
@@ -167,39 +170,64 @@ class _PhotoraAppState extends State<PhotoraApp> {
       ),
     ];
 
-    final mainShell = Scaffold(
+    final mainShell = AuroraBackground(
       key: const ValueKey('photora_main_shell'),
-      body: IndexedStack(index: _selectedIndex, children: screens),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _selectedIndex,
-        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-        destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home_rounded),
-            label: 'Home',
+      isDark: _isDarkMode,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        extendBody: true,
+        body: IndexedStack(index: _selectedIndex, children: screens),
+        bottomNavigationBar: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(26),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+              child: Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(26),
+                  border: Border.all(
+                    color: _isDarkMode
+                        ? Colors.white.withValues(alpha: 0.18)
+                        : Colors.white.withValues(alpha: 0.85),
+                    width: 1.1,
+                  ),
+                ),
+                child: NavigationBar(
+                  selectedIndex: _selectedIndex,
+                  onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+                  destinations: const [
+                    NavigationDestination(
+                      icon: Icon(Icons.home_outlined),
+                      selectedIcon: Icon(Icons.home_rounded),
+                      label: 'Home',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.menu_book_outlined),
+                      selectedIcon: Icon(Icons.menu_book_rounded),
+                      label: 'Laws',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.fact_check_outlined),
+                      selectedIcon: Icon(Icons.fact_check_rounded),
+                      label: 'Check',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.quiz_outlined),
+                      selectedIcon: Icon(Icons.quiz_rounded),
+                      label: 'Quiz',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.shield_outlined),
+                      selectedIcon: Icon(Icons.shield_rounded),
+                      label: 'Toolkit',
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book_rounded),
-            label: 'Laws',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.fact_check_outlined),
-            selectedIcon: Icon(Icons.fact_check_rounded),
-            label: 'Check',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.quiz_outlined),
-            selectedIcon: Icon(Icons.quiz_rounded),
-            label: 'Quiz',
-          ),
-          NavigationDestination(
-            icon: Icon(Icons.shield_outlined),
-            selectedIcon: Icon(Icons.shield_rounded),
-            label: 'Toolkit',
-          ),
-        ],
+        ),
       ),
     );
 

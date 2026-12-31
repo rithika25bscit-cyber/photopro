@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../models/user_session.dart';
 import '../../services/storage_service.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/glass_container.dart';
 import 'auth_backdrop.dart';
 
 class GuestLoginScreen extends StatefulWidget {
@@ -58,9 +59,10 @@ class _GuestLoginScreenState extends State<GuestLoginScreen> {
 
     return AuthBackdrop(
       colors: const [
-        PhotoraColors.peacockTeal,
-        PhotoraColors.royalIndigo,
-        PhotoraColors.saffron,
+        Color(0xFF050714),
+        Color(0xFF0F265C),
+        Color(0xFF3B0764),
+        Color(0xFF500724),
       ],
       child: Center(
         child: SingleChildScrollView(
@@ -121,19 +123,10 @@ class _GuestLoginScreenState extends State<GuestLoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 22),
-                Container(
+                GlassContainer(
+                  borderRadius: 28,
+                  blurSigma: 22,
                   padding: const EdgeInsets.all(22),
-                  decoration: BoxDecoration(
-                    color: colorScheme.surface,
-                    borderRadius: BorderRadius.circular(28),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.16),
-                        blurRadius: 24,
-                        offset: const Offset(0, 12),
-                      ),
-                    ],
-                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [

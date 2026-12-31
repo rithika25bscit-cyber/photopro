@@ -1,20 +1,47 @@
 import 'package:material_ui/material_ui.dart';
 
 abstract final class PhotoraColors {
-  static const royalIndigo = Color(0xFF5B2EFF);
-  static const saffron = Color(0xFFFF6B2C);
-  static const peacockTeal = Color(0xFF00B8A9);
-  static const lotusPink = Color(0xFFE84393);
+  // Core premium aurora palette (Purple, Pink, Blue, Black)
+  static const voidBlack = Color(0xFF060612);
+  static const obsidian = Color(0xFF0F0E24);
+  static const midnightSurface = Color(0xFF161433);
+
+  static const royalIndigo = Color(0xFF7C3AED); // Neon Purple
+  static const saffron = Color(0xFFEC4899); // Vivid Pink accent
+  static const peacockTeal = Color(0xFF2563EB); // Electric Blue
+  static const electricCyan = Color(0xFF00D4FF);
+  static const lotusPink = Color(0xFFFF3E9D);
   static const marigold = Color(0xFFFFB703);
 
-  static const emeraldSafe = Color(0xFF00A86B);
-  static const amberCaution = Color(0xFFF59E0B);
-  static const crimsonRestricted = Color(0xFFE53935);
-  static const consentPurple = Color(0xFF9C27B0);
+  // Semantic legal status colors (high contrast on dark & light glass)
+  static const emeraldSafe = Color(0xFF10D98F);
+  static const amberCaution = Color(0xFFFFB020);
+  static const crimsonRestricted = Color(0xFFFF4D6D);
+  static const consentPurple = Color(0xFFC084FC);
 
-  static const lightCanvas = Color(0xFFFFF9F4);
-  static const darkCanvas = Color(0xFF0E1022);
-  static const darkSurface = Color(0xFF171A33);
+  static const lightCanvas = Color(0xFFF3EFFF);
+  static const darkCanvas = voidBlack;
+  static const darkSurface = midnightSurface;
+
+  // Signature gradients
+  static const List<Color> auroraHero = [
+    Color(0xFF5B21B6),
+    Color(0xFFDB2777),
+    Color(0xFF2563EB),
+  ];
+
+  static const List<Color> darkBackdrop = [
+    Color(0xFF05050F),
+    Color(0xFF1A0B3B),
+    Color(0xFF0B1437),
+    Color(0xFF060612),
+  ];
+
+  static const List<Color> lightBackdrop = [
+    Color(0xFFF6F0FF),
+    Color(0xFFFFEAF5),
+    Color(0xFFE8F1FF),
+  ];
 }
 
 abstract final class AppTheme {
@@ -31,58 +58,61 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: PhotoraColors.lightCanvas,
+      scaffoldBackgroundColor: Colors.transparent,
       appBarTheme: const AppBarTheme(
-        backgroundColor: PhotoraColors.lightCanvas,
-        foregroundColor: Color(0xFF1A1633),
+        backgroundColor: Colors.transparent,
+        foregroundColor: Color(0xFF171033),
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
       ),
       cardTheme: CardThemeData(
         elevation: 0,
-        color: Colors.white,
+        color: Colors.white.withValues(alpha: 0.72),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: BorderSide(color: PhotoraColors.royalIndigo.withValues(alpha: 0.08)),
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.85), width: 1.2),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: Colors.white,
-        indicatorColor: PhotoraColors.royalIndigo.withValues(alpha: 0.14),
+        backgroundColor: Colors.white.withValues(alpha: 0.68),
+        indicatorColor: PhotoraColors.royalIndigo.withValues(alpha: 0.16),
+        elevation: 0,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
           return TextStyle(
             fontSize: 12,
-            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-            color: isSelected ? PhotoraColors.royalIndigo : const Color(0xFF5D5A74),
+            fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+            color: isSelected ? PhotoraColors.royalIndigo : const Color(0xFF4F4670),
           );
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
           return IconThemeData(
-            color: isSelected ? PhotoraColors.royalIndigo : const Color(0xFF5D5A74),
+            color: isSelected ? PhotoraColors.royalIndigo : const Color(0xFF4F4670),
           );
         }),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: Colors.white,
+        fillColor: Colors.white.withValues(alpha: 0.78),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide(color: PhotoraColors.royalIndigo.withValues(alpha: 0.12)),
+          borderSide: BorderSide(color: PhotoraColors.royalIndigo.withValues(alpha: 0.18)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide(color: PhotoraColors.royalIndigo.withValues(alpha: 0.12)),
+          borderSide: BorderSide(color: PhotoraColors.royalIndigo.withValues(alpha: 0.18)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: PhotoraColors.royalIndigo, width: 1.6),
+          borderSide: const BorderSide(color: PhotoraColors.lotusPink, width: 1.8),
         ),
       ),
       chipTheme: ChipThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        backgroundColor: Colors.white.withValues(alpha: 0.68),
+        side: BorderSide(color: PhotoraColors.royalIndigo.withValues(alpha: 0.15)),
       ),
     );
   }
@@ -90,19 +120,19 @@ abstract final class AppTheme {
   static ThemeData get dark {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: PhotoraColors.royalIndigo,
-      primary: const Color(0xFF9F85FF),
-      secondary: PhotoraColors.saffron,
-      tertiary: PhotoraColors.peacockTeal,
+      primary: const Color(0xFFA78BFA),
+      secondary: PhotoraColors.lotusPink,
+      tertiary: PhotoraColors.electricCyan,
       brightness: Brightness.dark,
-      surface: PhotoraColors.darkSurface,
+      surface: PhotoraColors.obsidian,
     );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: PhotoraColors.darkCanvas,
+      scaffoldBackgroundColor: Colors.transparent,
       appBarTheme: const AppBarTheme(
-        backgroundColor: PhotoraColors.darkCanvas,
+        backgroundColor: Colors.transparent,
         foregroundColor: Colors.white,
         elevation: 0,
         scrolledUnderElevation: 0,
@@ -110,48 +140,59 @@ abstract final class AppTheme {
       ),
       cardTheme: CardThemeData(
         elevation: 0,
-        color: PhotoraColors.darkSurface,
+        color: Colors.white.withValues(alpha: 0.08),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(22),
-          side: BorderSide(color: Colors.white.withValues(alpha: 0.08)),
+          side: BorderSide(color: Colors.white.withValues(alpha: 0.16), width: 1.1),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: const Color(0xFF13162B),
-        indicatorColor: const Color(0xFF9F85FF).withValues(alpha: 0.22),
+        backgroundColor: PhotoraColors.voidBlack.withValues(alpha: 0.62),
+        indicatorColor: PhotoraColors.lotusPink.withValues(alpha: 0.28),
+        elevation: 0,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
           return TextStyle(
             fontSize: 12,
-            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-            color: isSelected ? const Color(0xFFBBA9FF) : const Color(0xFFA0A3BD),
+            fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+            color: isSelected ? Colors.white : const Color(0xFFB5B2D4),
           );
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           final isSelected = states.contains(WidgetState.selected);
           return IconThemeData(
-            color: isSelected ? const Color(0xFFBBA9FF) : const Color(0xFFA0A3BD),
+            color: isSelected ? PhotoraColors.electricCyan : const Color(0xFFB5B2D4),
           );
         }),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: PhotoraColors.darkSurface,
+        fillColor: Colors.white.withValues(alpha: 0.09),
+        labelStyle: const TextStyle(color: Color(0xFFD6D2F0)),
+        hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.45)),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+          borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.18)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: Color(0xFF9F85FF), width: 1.6),
+          borderSide: const BorderSide(color: PhotoraColors.electricCyan, width: 1.8),
         ),
       ),
       chipTheme: ChipThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        backgroundColor: Colors.white.withValues(alpha: 0.08),
+        side: BorderSide(color: Colors.white.withValues(alpha: 0.16)),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: const Color(0xFF120F2B).withValues(alpha: 0.94),
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
       ),
     );
   }

@@ -130,18 +130,18 @@ class _SplashScreenState extends State<SplashScreen>
           final shift = (math.sin(t) + 1) / 2;
 
           final topColor = Color.lerp(
-            PhotoraColors.royalIndigo,
-            const Color(0xFF7B2FF7),
+            const Color(0xFF070614),
+            const Color(0xFF3B0764),
             shift,
           )!;
           final midColor = Color.lerp(
-            PhotoraColors.lotusPink,
-            PhotoraColors.saffron,
+            const Color(0xFF7C3AED),
+            const Color(0xFFDB2777),
             shift,
           )!;
           final bottomColor = Color.lerp(
-            PhotoraColors.peacockTeal,
-            const Color(0xFF1F2B6C),
+            const Color(0xFF1D4ED8),
+            const Color(0xFF060612),
             shift,
           )!;
 
@@ -261,13 +261,22 @@ class _SplashScreenState extends State<SplashScreen>
                                   width: 122,
                                   height: 122,
                                   decoration: BoxDecoration(
-                                    color: Colors.white,
+                                    color: Colors.white.withValues(alpha: 0.14),
                                     borderRadius: BorderRadius.circular(34),
+                                    border: Border.all(
+                                      color: Colors.white.withValues(alpha: 0.42),
+                                      width: 1.4,
+                                    ),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.black.withValues(alpha: 0.22),
-                                        blurRadius: 28,
-                                        offset: const Offset(0, 14),
+                                        color: PhotoraColors.lotusPink.withValues(alpha: 0.34),
+                                        blurRadius: 34,
+                                        offset: const Offset(0, 12),
+                                      ),
+                                      BoxShadow(
+                                        color: Colors.black.withValues(alpha: 0.35),
+                                        blurRadius: 24,
+                                        offset: const Offset(0, 10),
                                       ),
                                     ],
                                   ),

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../models/user_session.dart';
 import '../../services/storage_service.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/glass_container.dart';
 import 'auth_backdrop.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -110,9 +111,10 @@ class _SignupScreenState extends State<SignupScreen> {
 
     return AuthBackdrop(
       colors: const [
-        PhotoraColors.lotusPink,
-        PhotoraColors.royalIndigo,
-        PhotoraColors.peacockTeal,
+        Color(0xFF080614),
+        Color(0xFF581C87),
+        Color(0xFF831843),
+        Color(0xFF0F1E4A),
       ],
       child: Center(
         child: SingleChildScrollView(
@@ -170,19 +172,10 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-                Container(
+                GlassContainer(
+                  borderRadius: 28,
+                  blurSigma: 22,
                   padding: const EdgeInsets.all(22),
-                  decoration: BoxDecoration(
-                    color: colorScheme.surface,
-                    borderRadius: BorderRadius.circular(28),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.16),
-                        blurRadius: 24,
-                        offset: const Offset(0, 12),
-                      ),
-                    ],
-                  ),
                   child: Form(
                     key: _formKey,
                     child: Column(
