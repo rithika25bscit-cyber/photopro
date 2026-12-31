@@ -4,9 +4,10 @@ import '../data/photora_data.dart';
 import '../models/law_topic.dart';
 import '../models/user_session.dart';
 import '../theme/app_theme.dart';
-import '../widgets/glass_surface.dart';
+import '../widgets/daily_tips_card.dart';
 import '../widgets/gradient_card.dart';
 import '../widgets/law_detail_sheet.dart';
+import '../widgets/smart_search_widget.dart';
 import '../widgets/status_badge.dart';
 
 class _CategoryMeta {
@@ -69,9 +70,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final TextEditingController _searchController = TextEditingController();
-  int _byteIndex = 0;
-
   static const List<_CategoryMeta> _categories = [
     _CategoryMeta(
       'Street',
@@ -141,30 +139,6 @@ class _HomeScreenState extends State<HomeScreen> {
       color: PhotoraColors.lotusPink,
     ),
   ];
-
-  @override
-  void dispose() {
-    _searchController.dispose();
-    super.dispose();
-  }
-
-  void _nextByte() {
-    setState(() {
-      _byteIndex = (_byteIndex + 1) % PhotoraData.lawBytes.length;
-    });
-  }
-
-  List<LawTopic> get _searchResults {
-    final query = _searchController.text.trim().toLowerCase();
-    if (query.isEmpty) return const [];
-    return PhotoraData.lawTopics.where((topic) {
-      return topic.title.toLowerCase().contains(query) ||
-          topic.category.toLowerCase().contains(query) ||
-          topic.citation.toLowerCase().contains(query) ||
-          topic.summary.toLowerCase().contains(query) ||
-          topic.tags.any((t) => t.toLowerCase().contains(query));
-    }).toList();
-  }
 
   void _openProfileSheet(BuildContext context) {
     final session = widget.session;
@@ -312,9 +286,6 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
-    final activeByte = PhotoraData.lawBytes[_byteIndex];
-    final searchResults = _searchResults;
-    final isSearching = _searchController.text.trim().isNotEmpty;
     final totalQuestions = PhotoraData.quizQuestions.length;
     final quizRatio = totalQuestions == 0 ? 0.0 : widget.highScore / totalQuestions;
 
@@ -414,78 +385,13 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           const SizedBox(height: 16),
 
-          // Live Dashboard Search Bar
-          TextField(
-            controller: _searchController,
-            onChanged: (_) => setState(() {}),
-            decoration: InputDecoration(
-              hintText: 'Search laws, ASI, drones, police, privacy...',
-              prefixIcon: const Icon(Icons.search_rounded),
-              suffixIcon: isSearching
-                  ? IconButton(
-                      tooltip: 'Clear search',
-                      onPressed: () {
-                        _searchController.clear();
-                        setState(() {});
-                      },
-                      icon: const Icon(Icons.close_rounded),
-                    )
-                  : IconButton(
-                      tooltip: 'Scenario checker',
-                      onPressed: () => widget.onNavigate(2),
-                      icon: const Icon(Icons.tune_rounded, color: PhotoraColors.royalIndigo),
-                    ),
-            ),
+          // Smart Search with Instant Topic Suggestions
+          SmartSearchWidget(
+            bookmarks: widget.bookmarks,
+            onToggleBookmark: widget.onToggleBookmark,
+            onOpenChecker: () => widget.onNavigate(2),
+            onOpenCategory: widget.onOpenLawsWithCategory,
           ),
-
-          // Instant Search Results Preview
-          if (isSearching) ...[
-            const SizedBox(height: 12),
-            if (searchResults.isEmpty)
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(18),
-                  child: Row(
-                    children: [
-                      Icon(Icons.search_off_rounded, color: colorScheme.outline),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          'No laws matched "${_searchController.text.trim()}". Try "drone", "ASI", or "minor".',
-                          style: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              )
-            else
-              ...searchResults.take(4).map(
-                (topic) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Card(
-                    child: ListTile(
-                      onTap: () => showLawDetailSheet(
-                        context: context,
-                        topic: topic,
-                        isBookmarked: widget.bookmarks.contains(topic.id),
-                        onToggleBookmark: () => widget.onToggleBookmark(topic.id),
-                      ),
-                      leading: CircleAvatar(
-                        backgroundColor: topic.accentColor.withValues(alpha: 0.14),
-                        child: Icon(topic.icon, color: topic.accentColor),
-                      ),
-                      title: Text(topic.title, style: const TextStyle(fontWeight: FontWeight.w700)),
-                      subtitle: Padding(
-                        padding: const EdgeInsets.only(top: 4),
-                        child: StatusBadge(status: topic.status, compact: true),
-                      ),
-                      trailing: const Icon(Icons.chevron_right_rounded),
-                    ),
-                  ),
-                ),
-              ),
-          ],
 
           const SizedBox(height: 18),
 
@@ -865,56 +771,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
           const SizedBox(height: 18),
 
-          // Rotating Law Byte Spotlight
-          GlassSurface(
-            borderRadius: 22,
-            padding: const EdgeInsets.all(18),
-            onTap: _nextByte,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: PhotoraColors.oceanBlue.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                      child: Text(
-                        'LAW BYTE • ${activeByte.tag}',
-                        style: const TextStyle(
-                          color: PhotoraColors.oceanBlue,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                    const Spacer(),
-                    const Icon(Icons.refresh_rounded, size: 18, color: PhotoraColors.oceanBlue),
-                    const SizedBox(width: 4),
-                    Text(
-                      '${_byteIndex + 1}/${PhotoraData.lawBytes.length}',
-                      style: textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  activeByte.headline,
-                  style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  activeByte.detail,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: colorScheme.onSurfaceVariant,
-                    height: 1.45,
-                  ),
-                ),
-              ],
-            ),
-          ),
+          // Daily Legal Awareness Tip with Share Functionality
+          const DailyTipsCard(),
 
           const SizedBox(height: 18),
 
