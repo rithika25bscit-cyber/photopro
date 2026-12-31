@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [db7b063] - 2026-12-31 12:28:00 IST
+
+- **Progression**: `b690edb` --> `4c3c99b` --> `db7b063`
+- **Old Commit Hash**: `b690edb`
+- **New Commit Hash**: `db7b063`
+- **Timestamp (IST)**: `2026-12-31 12:28:00 IST`
+- **Commit Message**: `feat(rights): add Know Your Rights section with simple legal awareness cards`
+
+### Progression Summary
+Created `KnowYourRightsSection` (`Source-Code/lib/widgets/know_your_rights_section.dart`) with 6 glassmorphic legal awareness cards covering public space freedom (Art. 19(1)(a)), privacy (Art. 21), staying calm when questioned, permits, restricted zones, and child safety.
+Included a balanced **"If Asked to Delete a Photo"** guidance box explaining etiquette vs. lawful security directions.
+Embedded `KnowYourRightsSection` inside `ToolkitScreen` and added a prominent **Know Your Rights** gradient quick-access banner on `HomeScreen`.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All Know Your Rights components and navigation updates were applied inside `Source-Code/lib/`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
 ## [b690edb] - 2026-12-31 12:26:00 IST
 
 - **Progression**: `e1825f6` --> `5370347` --> `b690edb`
