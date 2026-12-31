@@ -7,6 +7,7 @@ import '../models/user_session.dart';
 import '../theme/app_theme.dart';
 import '../widgets/gradient_card.dart';
 import '../widgets/know_your_rights_section.dart';
+import '../widgets/legal_library_section.dart';
 import '../widgets/privacy_consent_section.dart';
 import '../widgets/status_badge.dart';
 
@@ -307,6 +308,8 @@ class ToolkitScreen extends StatelessWidget {
               ),
             ),
           ),
+          const SizedBox(height: 18),
+          const LegalLibrarySection(),
           const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.all(14),
