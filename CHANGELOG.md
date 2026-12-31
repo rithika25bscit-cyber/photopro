@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [79dd7b0] - 2026-12-31 12:32:00 IST
+
+- **Progression**: `90f03cb` --> `3415072` --> `79dd7b0`
+- **Old Commit Hash**: `90f03cb`
+- **New Commit Hash**: `79dd7b0`
+- **Timestamp (IST)**: `2026-12-31 12:32:00 IST`
+- **Commit Message**: `feat(laws): add dedicated rules for airports, hospitals, railways, and restricted places`
+
+### Progression Summary
+Split and expanded the transit/restricted guidance in `photora_data.dart` into clear, dedicated legal awareness guides (bringing total topics from 12 to 15).
+Added **Airports & Security Checkpoints** (BCAS/CISF rules, immigration, X-ray lanes, boarding passes), **Hospitals & Medical Spaces** (patient privacy under Art. 21, ICUs, PRO approval), and **Courtrooms, Polling & Restricted Places** (court rules, secret ballots, lock-ups, high-security zones).
+Refined **Railway Stations & Metro** with clear DRM/PRO permission and platform safety guidance.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All legal topic additions and updates were applied directly in `Source-Code/lib/data/photora_data.dart`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
 ## [90f03cb] - 2026-12-31 12:30:00 IST
 
 - **Progression**: `db7b063` --> `2454f64` --> `90f03cb`
