@@ -6,8 +6,9 @@ import '../theme/app_theme.dart';
 import '../widgets/glass_surface.dart';
 import '../widgets/gradient_card.dart';
 import '../widgets/legal_or_illegal_game.dart';
+import '../widgets/what_would_you_do_game.dart';
 
-enum _PlayMode { quiz, myths, game }
+enum _PlayMode { quiz, myths, game, wwyd }
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({
@@ -129,7 +130,9 @@ class _QuizScreenState extends State<QuizScreen> {
                           ? 'Legal Quiz'
                           : _mode == _PlayMode.myths
                               ? 'Myth Busters'
-                              : 'Legal or Illegal?',
+                              : _mode == _PlayMode.game
+                                  ? 'Legal or Illegal?'
+                                  : 'What Would You Do?',
                       style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900),
                     ),
                     const SizedBox(height: 2),
@@ -138,7 +141,9 @@ class _QuizScreenState extends State<QuizScreen> {
                           ? 'High Score: ${widget.highScore}/${PhotoraData.quizQuestions.length}'
                           : _mode == _PlayMode.myths
                               ? 'Tap any myth to reveal the real legal fact'
-                              : 'Rapid-fire Indian photography awareness game',
+                              : _mode == _PlayMode.game
+                                  ? 'Rapid-fire Indian photography awareness game'
+                                  : 'Pick the smartest legal & ethical response',
                       style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                   ],
@@ -172,18 +177,23 @@ class _QuizScreenState extends State<QuizScreen> {
             segments: const [
               ButtonSegment<_PlayMode>(
                 value: _PlayMode.quiz,
-                icon: Icon(Icons.quiz_rounded, size: 17),
-                label: Text('Quiz'),
+                icon: Icon(Icons.quiz_rounded, size: 16),
+                label: Text('Quiz', style: TextStyle(fontSize: 12)),
               ),
               ButtonSegment<_PlayMode>(
                 value: _PlayMode.myths,
-                icon: Icon(Icons.auto_awesome_rounded, size: 17),
-                label: Text('Myths'),
+                icon: Icon(Icons.auto_awesome_rounded, size: 16),
+                label: Text('Myths', style: TextStyle(fontSize: 12)),
               ),
               ButtonSegment<_PlayMode>(
                 value: _PlayMode.game,
-                icon: Icon(Icons.sports_esports_rounded, size: 17),
-                label: Text('Game'),
+                icon: Icon(Icons.sports_esports_rounded, size: 16),
+                label: Text('Game', style: TextStyle(fontSize: 12)),
+              ),
+              ButtonSegment<_PlayMode>(
+                value: _PlayMode.wwyd,
+                icon: Icon(Icons.psychology_rounded, size: 16),
+                label: Text('WWYD', style: TextStyle(fontSize: 12)),
               ),
             ],
             selected: {_mode},
@@ -194,8 +204,10 @@ class _QuizScreenState extends State<QuizScreen> {
             _finished ? _buildResultCard(textTheme) : _buildQuestionCard(textTheme, colorScheme)
           else if (_mode == _PlayMode.myths)
             ..._buildMythCards(textTheme, colorScheme)
+          else if (_mode == _PlayMode.game)
+            const LegalOrIllegalGame()
           else
-            const LegalOrIllegalGame(),
+            const WhatWouldYouDoGame(),
         ],
       ),
     );
