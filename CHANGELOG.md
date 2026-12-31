@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a55921b] - 2026-12-31 15:05:00 IST
+
+- **Progression**: `8d737db` --> `297ecfc` --> `a55921b`
+- **Old Commit Hash**: `8d737db`
+- **New Commit Hash**: `a55921b`
+- **Timestamp (IST)**: `2026-12-31 15:05:00 IST`
+- **Commit Message**: `docs(readme): add Photora project folder structure`
+
+### Progression Summary
+Added a clean **Project Structure** tree diagram to `README.md` documenting `Source-Code/` (`android/`, `web/`, `assets/`, `lib/`, `test/`, `pubspec.yaml`, `analysis_options.yaml`), `README.md`, and `LICENSE`.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+Only `README.md` was modified for this documentation update.
+
+---
+
 ## [8d737db] - 2026-12-31 14:58:00 IST
 
 - **Progression**: `2cf1960` --> `1f355d3` --> `8d737db`
