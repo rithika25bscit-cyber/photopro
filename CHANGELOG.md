@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b690edb] - 2026-12-31 12:26:00 IST
+
+- **Progression**: `e1825f6` --> `5370347` --> `b690edb`
+- **Old Commit Hash**: `e1825f6`
+- **New Commit Hash**: `b690edb`
+- **Timestamp (IST)**: `2026-12-31 12:26:00 IST`
+- **Commit Message**: `feat(content): add easy plain-English explanations and examples for India photography rules`
+
+### Progression Summary
+Added `simpleSummary` ("In Simple Words") and `realLifeExample` fields to `LawTopic` for everyday, jargon-free clarity.
+Authored friendly plain-English summaries and relatable Indian examples (Marine Drive, Taj Mahal, local bazaars, safaris, Digital Sky, Metro, etc.) for all 12 legal topics in `photora_data.dart`.
+Updated `LawDetailSheet` with prominent **In Simple Words** and **Real-Life Example** callout cards, and added a quick **Easy Rule** banner plus simplified card previews in `LawsScreen`.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All content and UI updates were applied directly inside `Source-Code/lib/`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
 ## [e1825f6] - 2026-12-31 12:24:00 IST
 
 - **Progression**: `6623995` --> `b6bb9bf` --> `e1825f6`
