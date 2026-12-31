@@ -12,11 +12,13 @@ class LawsScreen extends StatefulWidget {
     required this.bookmarks,
     required this.onToggleBookmark,
     this.initialStatusFilter,
+    this.initialCategoryFilter,
   });
 
   final Set<String> bookmarks;
   final ValueChanged<String> onToggleBookmark;
   final LegalStatus? initialStatusFilter;
+  final String? initialCategoryFilter;
 
   @override
   State<LawsScreen> createState() => _LawsScreenState();
@@ -31,15 +33,17 @@ class _LawsScreenState extends State<LawsScreen> {
   void initState() {
     super.initState();
     _selectedStatus = widget.initialStatusFilter;
+    _selectedCategory = widget.initialCategoryFilter ?? 'All';
   }
 
   @override
   void didUpdateWidget(covariant LawsScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.initialStatusFilter != oldWidget.initialStatusFilter) {
+    if (widget.initialStatusFilter != oldWidget.initialStatusFilter ||
+        widget.initialCategoryFilter != oldWidget.initialCategoryFilter) {
       setState(() {
         _selectedStatus = widget.initialStatusFilter;
-        _selectedCategory = 'All';
+        _selectedCategory = widget.initialCategoryFilter ?? 'All';
       });
     }
   }
@@ -187,7 +191,7 @@ class _LawsScreenState extends State<LawsScreen> {
                     ),
                   )
                 : ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(18, 4, 18, 108),
+                    padding: const EdgeInsets.fromLTRB(18, 4, 18, 24),
                     itemCount: topics.length,
                     itemBuilder: (context, index) {
                       final topic = topics[index];

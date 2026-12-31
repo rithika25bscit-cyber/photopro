@@ -8,6 +8,30 @@ import '../widgets/gradient_card.dart';
 import '../widgets/law_detail_sheet.dart';
 import '../widgets/status_badge.dart';
 
+class _CategoryMeta {
+  const _CategoryMeta(this.name, this.icon, this.colors);
+
+  final String name;
+  final IconData icon;
+  final List<Color> colors;
+}
+
+class _TipCardData {
+  const _TipCardData({
+    required this.badge,
+    required this.title,
+    required this.body,
+    required this.icon,
+    required this.color,
+  });
+
+  final String badge;
+  final String title;
+  final String body;
+  final IconData icon;
+  final Color color;
+}
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
@@ -20,7 +44,9 @@ class HomeScreen extends StatefulWidget {
     required this.onToggleBookmark,
     required this.onNavigate,
     required this.onOpenLawsWithStatus,
+    required this.onOpenLawsWithCategory,
     required this.onOpenQuizTab,
+    required this.onSignOut,
   });
 
   final UserSession? session;
@@ -32,14 +58,65 @@ class HomeScreen extends StatefulWidget {
   final ValueChanged<String> onToggleBookmark;
   final ValueChanged<int> onNavigate;
   final ValueChanged<LegalStatus> onOpenLawsWithStatus;
+  final ValueChanged<String> onOpenLawsWithCategory;
   final ValueChanged<bool> onOpenQuizTab;
+  final VoidCallback onSignOut;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final TextEditingController _searchController = TextEditingController();
   int _byteIndex = 0;
+
+  static const List<_CategoryMeta> _categories = [
+    _CategoryMeta('Constitution', Icons.gavel_rounded, [PhotoraColors.royalIndigo, Color(0xFF8338EC)]),
+    _CategoryMeta('Public Spaces', Icons.storefront_rounded, [PhotoraColors.emeraldSafe, PhotoraColors.peacockTeal]),
+    _CategoryMeta('Heritage', Icons.account_balance_rounded, [PhotoraColors.saffron, PhotoraColors.marigold]),
+    _CategoryMeta('Security', Icons.shield_rounded, [PhotoraColors.crimsonRestricted, Color(0xFFFF6B6B)]),
+    _CategoryMeta('Drones', Icons.flight_rounded, [PhotoraColors.peacockTeal, Color(0xFF0088A9)]),
+    _CategoryMeta('Transit', Icons.train_rounded, [PhotoraColors.amberCaution, PhotoraColors.saffron]),
+    _CategoryMeta('Privacy', Icons.privacy_tip_rounded, [PhotoraColors.lotusPink, PhotoraColors.royalIndigo]),
+    _CategoryMeta('Copyright', Icons.copyright_rounded, [Color(0xFF3A86FF), PhotoraColors.royalIndigo]),
+  ];
+
+  static const List<_TipCardData> _proTips = [
+    _TipCardData(
+      badge: 'STREET TIP',
+      title: 'Smile & Ask First',
+      body: 'A quick verbal ask or showing the frame builds trust and prevents conflicts during close-up street portraits.',
+      icon: Icons.sentiment_satisfied_alt_rounded,
+      color: PhotoraColors.emeraldSafe,
+    ),
+    _TipCardData(
+      badge: 'DRONE CHECK',
+      title: 'Screenshot Zone Map',
+      body: 'Save a screenshot of the Digital Sky airspace map before travelling so you can show Green Zone status offline.',
+      icon: Icons.map_rounded,
+      color: PhotoraColors.peacockTeal,
+    ),
+    _TipCardData(
+      badge: 'WILDLIFE ETHICS',
+      title: 'Strip GPS Metadata',
+      body: 'Remove exact location EXIF tags before posting rare species photos online to protect habitats from poachers.',
+      icon: Icons.location_off_rounded,
+      color: PhotoraColors.saffron,
+    ),
+    _TipCardData(
+      badge: 'HERITAGE SITES',
+      title: 'Go Handheld Early',
+      body: 'Skip tripods at ASI monuments unless permitted — golden-hour handheld shooting is faster and hassle-free.',
+      icon: Icons.wb_sunny_rounded,
+      color: PhotoraColors.lotusPink,
+    ),
+  ];
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   void _nextByte() {
     setState(() {
@@ -47,14 +124,169 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  List<LawTopic> get _searchResults {
+    final query = _searchController.text.trim().toLowerCase();
+    if (query.isEmpty) return const [];
+    return PhotoraData.lawTopics.where((topic) {
+      return topic.title.toLowerCase().contains(query) ||
+          topic.category.toLowerCase().contains(query) ||
+          topic.citation.toLowerCase().contains(query) ||
+          topic.summary.toLowerCase().contains(query) ||
+          topic.tags.any((t) => t.toLowerCase().contains(query));
+    }).toList();
+  }
+
+  void _openProfileSheet(BuildContext context) {
+    final session = widget.session;
+    final textTheme = Theme.of(context).textTheme;
+    final colorScheme = Theme.of(context).colorScheme;
+    final isGuest = session?.isGuest ?? true;
+    final accent = isGuest ? PhotoraColors.peacockTeal : PhotoraColors.royalIndigo;
+
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: colorScheme.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) {
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(22, 14, 22, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 44,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: colorScheme.outlineVariant,
+                  borderRadius: BorderRadius.circular(99),
+                ),
+              ),
+              const SizedBox(height: 18),
+              Row(
+                children: [
+                  CircleAvatar(
+                    radius: 30,
+                    backgroundColor: accent.withValues(alpha: 0.16),
+                    child: Icon(
+                      isGuest ? Icons.explore_rounded : Icons.person_rounded,
+                      color: accent,
+                      size: 32,
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          session?.displayName ?? 'Guest Explorer',
+                          style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          isGuest
+                              ? 'Guest Mode • ${session?.photographerType ?? 'Exploring'}'
+                              : '${session?.photographerType ?? 'Photographer'}${(session?.city.isNotEmpty ?? false) ? ' • ${session!.city}' : ''}',
+                          style: textTheme.bodySmall?.copyWith(
+                            color: colorScheme.onSurfaceVariant,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        if (!isGuest && (session?.email.isNotEmpty ?? false))
+                          Text(
+                            session!.email,
+                            style: textTheme.bodySmall?.copyWith(color: colorScheme.outline),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              Row(
+                children: [
+                  Expanded(
+                    child: _ProfileStatBox(
+                      label: 'Bookmarks',
+                      value: '${widget.bookmarks.length}',
+                      color: PhotoraColors.saffron,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _ProfileStatBox(
+                      label: 'Checks',
+                      value: '${widget.savedCheckCount}',
+                      color: PhotoraColors.peacockTeal,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: _ProfileStatBox(
+                      label: 'Quiz Best',
+                      value: '${widget.highScore}/${PhotoraData.quizQuestions.length}',
+                      color: PhotoraColors.royalIndigo,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: CircleAvatar(
+                  backgroundColor: PhotoraColors.marigold.withValues(alpha: 0.16),
+                  child: Icon(
+                    widget.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                    color: PhotoraColors.saffron,
+                  ),
+                ),
+                title: Text(
+                  widget.isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode',
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  widget.onToggleTheme();
+                },
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: () {
+                    Navigator.pop(ctx);
+                    widget.onSignOut();
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: accent,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                  icon: Icon(isGuest ? Icons.login_rounded : Icons.logout_rounded),
+                  label: Text(
+                    isGuest ? 'Sign In / Create Account' : 'Sign Out',
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final colorScheme = Theme.of(context).colorScheme;
     final activeByte = PhotoraData.lawBytes[_byteIndex];
-    final bookmarkedTopics = PhotoraData.lawTopics
-        .where((topic) => widget.bookmarks.contains(topic.id))
-        .toList();
+    final searchResults = _searchResults;
+    final isSearching = _searchController.text.trim().isNotEmpty;
+    final totalQuestions = PhotoraData.quizQuestions.length;
+    final quizRatio = totalQuestions == 0 ? 0.0 : widget.highScore / totalQuestions;
 
     final allowedCount = PhotoraData.lawTopics
         .where((t) => t.status == LegalStatus.allowed)
@@ -69,10 +301,18 @@ class _HomeScreenState extends State<HomeScreen> {
         .where((t) => t.status == LegalStatus.restricted)
         .length;
 
+    final bookmarkedTopics = PhotoraData.lawTopics
+        .where((topic) => widget.bookmarks.contains(topic.id))
+        .toList();
+
+    final firstName = widget.session?.firstName ?? 'Explorer';
+    final isGuest = widget.session?.isGuest ?? true;
+
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 14, 18, 108),
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 28),
         children: [
+          // Modern Profile & Brand Header
           Row(
             children: [
               Container(
@@ -94,13 +334,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Photora',
-                      style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900),
+                      'Hi, $firstName',
+                      style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w900),
                     ),
                     Text(
-                      widget.session == null
-                          ? 'India Photography Law Guide'
-                          : 'Hi, ${widget.session!.firstName} • ${widget.session!.isGuest ? 'Guest' : widget.session!.photographerType}',
+                      isGuest
+                          ? 'Photora • Guest Mode'
+                          : 'Photora • ${widget.session!.photographerType}',
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                         fontWeight: FontWeight.w600,
@@ -114,14 +354,119 @@ class _HomeScreenState extends State<HomeScreen> {
                 onPressed: widget.onToggleTheme,
                 icon: Icon(
                   widget.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                  size: 20,
+                ),
+              ),
+              const SizedBox(width: 8),
+              InkWell(
+                borderRadius: BorderRadius.circular(999),
+                onTap: () => _openProfileSheet(context),
+                child: Container(
+                  padding: const EdgeInsets.all(2.5),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      colors: [PhotoraColors.lotusPink, PhotoraColors.saffron, PhotoraColors.royalIndigo],
+                    ),
+                  ),
+                  child: CircleAvatar(
+                    radius: 19,
+                    backgroundColor: colorScheme.surface,
+                    child: Icon(
+                      isGuest ? Icons.explore_rounded : Icons.person_rounded,
+                      color: isGuest ? PhotoraColors.peacockTeal : PhotoraColors.royalIndigo,
+                      size: 21,
+                    ),
+                  ),
                 ),
               ),
             ],
           ),
+          const SizedBox(height: 16),
+
+          // Live Dashboard Search Bar
+          TextField(
+            controller: _searchController,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              hintText: 'Search laws, ASI, drones, police, privacy...',
+              prefixIcon: const Icon(Icons.search_rounded),
+              suffixIcon: isSearching
+                  ? IconButton(
+                      tooltip: 'Clear search',
+                      onPressed: () {
+                        _searchController.clear();
+                        setState(() {});
+                      },
+                      icon: const Icon(Icons.close_rounded),
+                    )
+                  : IconButton(
+                      tooltip: 'Scenario checker',
+                      onPressed: () => widget.onNavigate(2),
+                      icon: const Icon(Icons.tune_rounded, color: PhotoraColors.royalIndigo),
+                    ),
+            ),
+          ),
+
+          // Instant Search Results Preview
+          if (isSearching) ...[
+            const SizedBox(height: 12),
+            if (searchResults.isEmpty)
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Row(
+                    children: [
+                      Icon(Icons.search_off_rounded, color: colorScheme.outline),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          'No laws matched "${_searchController.text.trim()}". Try "drone", "ASI", or "minor".',
+                          style: textTheme.bodyMedium?.copyWith(color: colorScheme.onSurfaceVariant),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            else
+              ...searchResults.take(4).map(
+                (topic) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Card(
+                    child: ListTile(
+                      onTap: () => showLawDetailSheet(
+                        context: context,
+                        topic: topic,
+                        isBookmarked: widget.bookmarks.contains(topic.id),
+                        onToggleBookmark: () => widget.onToggleBookmark(topic.id),
+                      ),
+                      leading: CircleAvatar(
+                        backgroundColor: topic.accentColor.withValues(alpha: 0.14),
+                        child: Icon(topic.icon, color: topic.accentColor),
+                      ),
+                      title: Text(topic.title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      subtitle: Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: StatusBadge(status: topic.status, compact: true),
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+
           const SizedBox(height: 18),
+
+          // Hero Banner
           GradientCard(
-            colors: PhotoraColors.auroraHero,
-            padding: const EdgeInsets.all(22),
+            colors: const [
+              PhotoraColors.royalIndigo,
+              Color(0xFF9C27B0),
+              PhotoraColors.saffron,
+            ],
+            padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -141,56 +486,113 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
                 const Text(
-                  'Shoot boldly.\nStay legally aware\nacross India.',
+                  'Shoot boldly across India.\nStay legally aware.',
                   style: TextStyle(
                     color: Colors.white,
-                    fontSize: 25,
-                    height: 1.18,
+                    fontSize: 23,
+                    height: 1.2,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
-                const SizedBox(height: 10),
-                Text(
-                  'Quick public photography rules, ASI permits, DGCA drone zones, privacy ethics, and calm de-escalation scripts — all offline.',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.9),
-                    fontSize: 13.5,
-                    height: 1.4,
-                  ),
-                ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 14),
                 Wrap(
                   spacing: 10,
-                  runSpacing: 10,
+                  runSpacing: 8,
                   children: [
                     FilledButton.icon(
                       onPressed: () => widget.onNavigate(2),
                       style: FilledButton.styleFrom(
                         backgroundColor: Colors.white,
                         foregroundColor: PhotoraColors.royalIndigo,
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
                       ),
                       icon: const Icon(Icons.fact_check_rounded, size: 18),
                       label: const Text('Can I Shoot Here?', style: TextStyle(fontWeight: FontWeight.w800)),
                     ),
                     OutlinedButton.icon(
-                      onPressed: () => widget.onNavigate(1),
+                      onPressed: () => _openProfileSheet(context),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.white,
-                        side: BorderSide(color: Colors.white.withValues(alpha: 0.7)),
-                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        side: BorderSide(color: Colors.white.withValues(alpha: 0.72)),
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                       ),
-                      icon: const Icon(Icons.menu_book_rounded, size: 18),
-                      label: const Text('Explore Laws', style: TextStyle(fontWeight: FontWeight.w700)),
+                      icon: const Icon(Icons.badge_rounded, size: 18),
+                      label: const Text('My Profile', style: TextStyle(fontWeight: FontWeight.w700)),
                     ),
                   ],
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 20),
+
+          const SizedBox(height: 22),
+
+          // Categories Carousel
+          Row(
+            children: [
+              Text(
+                'Browse Categories',
+                style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+              ),
+              const Spacer(),
+              TextButton(
+                onPressed: () => widget.onOpenLawsWithCategory('All'),
+                child: const Text('View all'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          SizedBox(
+            height: 106,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: _categories.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 10),
+              itemBuilder: (context, index) {
+                final cat = _categories[index];
+                return SizedBox(
+                  width: 104,
+                  child: GradientCard(
+                    colors: cat.colors,
+                    borderRadius: 20,
+                    padding: const EdgeInsets.all(12),
+                    onTap: () => widget.onOpenLawsWithCategory(cat.name),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(7),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withValues(alpha: 0.22),
+                            borderRadius: BorderRadius.circular(11),
+                          ),
+                          child: Icon(cat.icon, color: Colors.white, size: 18),
+                        ),
+                        Text(
+                          cat.name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            height: 1.15,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+
+          const SizedBox(height: 22),
+
+          // Quick Legal Pulse Grid
           Text(
             'Quick Legal Pulse',
             style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
@@ -243,7 +645,176 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ],
           ),
-          const SizedBox(height: 20),
+
+          const SizedBox(height: 22),
+
+          // Daily Legal Quiz Challenge Card
+          GradientCard(
+            colors: const [PhotoraColors.peacockTeal, Color(0xFF0088A9), PhotoraColors.royalIndigo],
+            padding: const EdgeInsets.all(18),
+            onTap: () => widget.onOpenQuizTab(true),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.22),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.emoji_events_rounded, size: 13, color: PhotoraColors.marigold),
+                          SizedBox(width: 4),
+                          Text(
+                            'QUIZ CHALLENGE',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: 0.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Spacer(),
+                    Text(
+                      'Best: ${widget.highScore}/$totalQuestions',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Test your Indian photography law IQ',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18.5,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: LinearProgressIndicator(
+                    value: quizRatio,
+                    minHeight: 7,
+                    backgroundColor: Colors.white.withValues(alpha: 0.22),
+                    valueColor: const AlwaysStoppedAnimation<Color>(PhotoraColors.marigold),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 8,
+                  children: [
+                    FilledButton.icon(
+                      onPressed: () => widget.onOpenQuizTab(true),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: PhotoraColors.royalIndigo,
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      ),
+                      icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                      label: const Text('Start Quiz', style: TextStyle(fontWeight: FontWeight.w800)),
+                    ),
+                    TextButton.icon(
+                      onPressed: () => widget.onOpenQuizTab(false),
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        backgroundColor: Colors.white.withValues(alpha: 0.16),
+                      ),
+                      icon: const Icon(Icons.auto_awesome_rounded, size: 16),
+                      label: const Text('Myth Busters', style: TextStyle(fontWeight: FontWeight.w700)),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+
+          const SizedBox(height: 22),
+
+          // Pro Tips Carousel
+          Text(
+            'Field Tips for Photographers',
+            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 146,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              itemCount: _proTips.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 12),
+              itemBuilder: (context, index) {
+                final tip = _proTips[index];
+                return SizedBox(
+                  width: 248,
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(15),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: tip.color.withValues(alpha: 0.14),
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  tip.badge,
+                                  style: TextStyle(
+                                    color: tip.color,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
+                              ),
+                              const Spacer(),
+                              Icon(tip.icon, color: tip.color, size: 19),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            tip.title,
+                            style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800),
+                          ),
+                          const SizedBox(height: 4),
+                          Expanded(
+                            child: Text(
+                              tip.body,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme.bodySmall?.copyWith(
+                                color: colorScheme.onSurfaceVariant,
+                                height: 1.38,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+
+          const SizedBox(height: 18),
+
+          // Rotating Law Byte Spotlight
           Card(
             child: InkWell(
               borderRadius: BorderRadius.circular(22),
@@ -297,61 +868,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-          const SizedBox(height: 20),
-          Text(
-            'Explore Photora',
-            style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: _QuickActionCard(
-                  title: 'Legal Quiz',
-                  subtitle: widget.highScore > 0 ? 'Best: ${widget.highScore}/10' : 'Test 10 questions',
-                  icon: Icons.quiz_rounded,
-                  colors: const [PhotoraColors.peacockTeal, Color(0xFF0088A9)],
-                  onTap: () => widget.onOpenQuizTab(true),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _QuickActionCard(
-                  title: 'Myth Busters',
-                  subtitle: '${PhotoraData.myths.length} myths decoded',
-                  icon: Icons.auto_awesome_rounded,
-                  colors: const [PhotoraColors.lotusPink, Color(0xFFFF6B6B)],
-                  onTap: () => widget.onOpenQuizTab(false),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: _QuickActionCard(
-                  title: 'Rights Card',
-                  subtitle: 'Calm scripts & ID tips',
-                  icon: Icons.badge_rounded,
-                  colors: const [PhotoraColors.saffron, PhotoraColors.marigold],
-                  onTap: () => widget.onNavigate(4),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _QuickActionCard(
-                  title: 'Saved Checks',
-                  subtitle: '${widget.savedCheckCount} logged checks',
-                  icon: Icons.bookmark_added_rounded,
-                  colors: const [PhotoraColors.royalIndigo, Color(0xFF7B5CFF)],
-                  onTap: () => widget.onNavigate(4),
-                ),
-              ),
-            ],
-          ),
+
           if (bookmarkedTopics.isNotEmpty) ...[
-            const SizedBox(height: 22),
+            const SizedBox(height: 20),
             Row(
               children: [
                 Text(
@@ -461,56 +980,41 @@ class _PulseTile extends StatelessWidget {
   }
 }
 
-class _QuickActionCard extends StatelessWidget {
-  const _QuickActionCard({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-    required this.colors,
-    required this.onTap,
+class _ProfileStatBox extends StatelessWidget {
+  const _ProfileStatBox({
+    required this.label,
+    required this.value,
+    required this.color,
   });
 
-  final String title;
-  final String subtitle;
-  final IconData icon;
-  final List<Color> colors;
-  final VoidCallback onTap;
+  final String label;
+  final String value;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
-    return GradientCard(
-      colors: colors,
-      borderRadius: 20,
-      padding: const EdgeInsets.all(16),
-      onTap: onTap,
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(16),
+      ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.22),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(icon, color: Colors.white, size: 20),
-          ),
-          const SizedBox(height: 12),
           Text(
-            title,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
+            value,
+            style: TextStyle(
+              color: color,
+              fontSize: 18,
+              fontWeight: FontWeight.w900,
             ),
           ),
           const SizedBox(height: 2),
           Text(
-            subtitle,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: 0.88),
-              fontSize: 11.5,
-              fontWeight: FontWeight.w600,
-            ),
+            label,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
           ),
         ],
       ),
