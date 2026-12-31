@@ -68,6 +68,8 @@ class LawTopic {
     required this.category,
     required this.status,
     required this.citation,
+    required this.simpleSummary,
+    required this.realLifeExample,
     required this.summary,
     required this.dos,
     required this.donts,
@@ -82,6 +84,8 @@ class LawTopic {
   final String category;
   final LegalStatus status;
   final String citation;
+  final String simpleSummary;
+  final String realLifeExample;
   final String summary;
   final List<String> dos;
   final List<String> donts;

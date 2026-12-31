@@ -52,6 +52,10 @@ abstract final class PhotoraData {
       category: 'Constitution',
       status: LegalStatus.allowed,
       citation: 'Article 19(1)(a) & 19(2), Constitution of India',
+      simpleSummary:
+          'If you can see it from a normal public road, you can usually click it — as long as it is safe, respectful, and not restricted.',
+      realLifeExample:
+          'Taking sunset photos of Marine Drive or a colourful Diwali street market from the footpath is generally okay.',
       summary:
           'Citizens generally have the freedom to photograph scenes, streets, and events visible from public spaces as a form of expression and documentation. However, Article 19(2) allows reasonable restrictions for sovereignty, security, public order, decency, morality, and defamation.',
       dos: [
@@ -76,6 +80,10 @@ abstract final class PhotoraData {
       category: 'Privacy',
       status: LegalStatus.consentRequired,
       citation: 'Article 21 (K.S. Puttaswamy v. Union of India, 2017)',
+      simpleSummary:
+          'Everyone has a right to personal space. Ask before clicking close-ups of strangers, and never shoot inside someone’s private home.',
+      realLifeExample:
+          'If you want a portrait of a flower seller, smile and ask first — and don’t post someone’s photo in an ad without written permission.',
       summary:
           'The Supreme Court affirmed privacy as an intrinsic part of the right to life and personal liberty. Capturing people in vulnerable, private, or intimate moments — or publishing identifiable portraits for profit without permission — can breach privacy and civil law.',
       dos: [
@@ -100,6 +108,10 @@ abstract final class PhotoraData {
       category: 'Public Spaces',
       status: LegalStatus.allowed,
       citation: 'Article 19(1)(a) & Local Municipal Bye-laws',
+      simpleSummary:
+          'Handheld cameras and phones are welcome on public streets, parks, and beaches — just don’t block people or set up big gear without permission.',
+      realLifeExample:
+          'Walking through a local bazaar with your phone or mirrorless camera is fine, but bringing lights and a film crew needs local clearance.',
       summary:
           'Public roads, beaches, ghats, and open markets are generally open for handheld personal and street photography. Commercial shoots with crews, tripods, reflectors, or blocking footpaths usually need municipal or police clearance.',
       dos: [
@@ -124,6 +136,10 @@ abstract final class PhotoraData {
       category: 'Heritage',
       status: LegalStatus.permitRequired,
       citation: 'AMASR Rules, 1959 (Rule 8) — Archaeological Survey of India',
+      simpleSummary:
+          'You can take normal handheld photos at most monuments, but tripods, drones, flash, and paid shoots need written permission first.',
+      realLifeExample:
+          'Clicking the Taj Mahal or Mahabalipuram with your phone is fine, while a pre-wedding shoot with tripods and lights needs an ASI permit.',
       summary:
           'Non-flash handheld personal photography is permitted at most ASI-protected monuments, though some inner sanctums, caves, and museum galleries prohibit cameras. Tripods, studio lights, drones, and commercial filming require prior written permission and fees from ASI.',
       dos: [
@@ -148,6 +164,10 @@ abstract final class PhotoraData {
       category: 'Security',
       status: LegalStatus.restricted,
       citation: 'Official Secrets Act, 1923 (Section 3)',
+      simpleSummary:
+          'Never photograph army bases, border posts, dockyards, or places with "No Photography" security boards — the law is very strict here.',
+      realLifeExample:
+          'If you drive past a cantonment gate or naval base showing a "Prohibited Area" sign, keep your camera inside your bag.',
       summary:
           'Photographing prohibited military bases, naval dockyards, border posts, radar installations, nuclear facilities, or sensitive government infrastructure is strictly restricted and can lead to serious criminal prosecution under the Official Secrets Act.',
       dos: [
@@ -172,6 +192,10 @@ abstract final class PhotoraData {
       category: 'Drones',
       status: LegalStatus.permitRequired,
       citation: 'DGCA Drone Rules, 2021 (Digital Sky Platform)',
+      simpleSummary:
+          'Always check India’s Digital Sky map before flying a drone. Green zones are generally okay; Yellow and Red zones need permission.',
+      realLifeExample:
+          'Before launching a drone over a hill viewpoint, check Digital Sky to confirm you are not inside an airport or Red zone.',
       summary:
           'India categorizes airspace into Green, Yellow, and Red zones. Most non-nano drones must be registered with a Unique Identification Number (UIN) on Digital Sky. Yellow and Red zones (such as near airports, borders, and sensitive sites) require prior official permission.',
       dos: [
@@ -196,6 +220,10 @@ abstract final class PhotoraData {
       category: 'Transit',
       status: LegalStatus.permitRequired,
       citation: 'Indian Railways Guidelines & Metro / BCAS Security Rules',
+      simpleSummary:
+          'Quick phone snaps might be tolerated at some stations, but professional shoots need Railway permission — and most Metros ban photography.',
+      realLifeExample:
+          'Don’t film airport security scanners or inside Metro trains; record your travel vlog intro outside the terminal instead.',
       summary:
           'Casual smartphone snapshots on some railway platforms may be tolerated, but professional cameras, tripods, and commercial shoots require prior permission from the Divisional Railway Manager (DRM). Most Metro systems strictly prohibit photography on trains and platforms, and airports restrict photography at security checkpoints and immigration.',
       dos: [
@@ -220,6 +248,10 @@ abstract final class PhotoraData {
       category: 'Privacy',
       status: LegalStatus.restricted,
       citation: 'IT Act, 2000 (Sec. 66E) & BNS, 2023 (Sec. 77)',
+      simpleSummary:
+          'Taking or sharing private, intrusive, or hidden-camera photos without consent is a serious crime in India.',
+      realLifeExample:
+          'If someone shares private photos online without permission, report it right away at cybercrime.gov.in or dial 1930.',
       summary:
           'Intentionally capturing, publishing, or transmitting images of a person’s private areas without consent is a serious criminal offence under Section 66E of the IT Act. Voyeurism — watching or capturing women engaging in private acts where privacy is expected — is punishable under Section 77 of the Bharatiya Nyaya Sanhita (BNS), 2023.',
       dos: [
@@ -244,6 +276,10 @@ abstract final class PhotoraData {
       category: 'Privacy',
       status: LegalStatus.consentRequired,
       citation: 'POCSO Act, 2012 & Child Protection Principles',
+      simpleSummary:
+          'Always get a parent’s, guardian’s, or teacher’s permission before taking a close-up photo of a child.',
+      realLifeExample:
+          'At a school event or park, ask the child’s parents first — and never share a child’s school name or live location online.',
       summary:
           'Children enjoy heightened legal and ethical protection in India. Always seek clear permission from a parent, guardian, or school authority before photographing identifiable minors. Indecent or exploitative depiction of children is strictly prohibited with severe penalties under the POCSO Act.',
       dos: [
@@ -268,6 +304,10 @@ abstract final class PhotoraData {
       category: 'Copyright',
       status: LegalStatus.allowed,
       citation: 'Copyright Act, 1957 (Sec. 52(1)(t) & 52(1)(u))',
+      simpleSummary:
+          'Your photos belong to you! Plus, India lets you photograph permanent public buildings and statues without breaking copyright.',
+      realLifeExample:
+          'Posting your photo of India Gate or a city sculpture is allowed, but copying another photographer’s Instagram shot without permission is not.',
       summary:
           'You generally own the copyright to photos you create. Under Section 52(1)(t) and (u) of the Copyright Act, photographing permanent public sculptures, monuments, and architectural works situated in public places does not infringe copyright — giving India a useful Freedom of Panorama.',
       dos: [
@@ -292,6 +332,10 @@ abstract final class PhotoraData {
       category: 'Security',
       status: LegalStatus.permitRequired,
       citation: 'Article 19(1)(a) vs. Official Obstruction & Security Laws',
+      simpleSummary:
+          'Stay back, stay polite, and never block police work. You cannot enter cordons or film inside restricted lock-ups.',
+      realLifeExample:
+          'Keep a respectful distance from any traffic check or emergency scene so officers can do their job safely.',
       summary:
           'Recording public servants performing official duties in public areas is generally not prohibited in itself, as long as you do not obstruct their work, enter restricted cordons, or violate security rules. However, filming inside police stations, lock-ups, or sensitive operations may be stopped.',
       dos: [
@@ -316,6 +360,10 @@ abstract final class PhotoraData {
       category: 'Heritage',
       status: LegalStatus.permitRequired,
       citation: 'Wild Life (Protection) Act, 1972',
+      simpleSummary:
+          'Inside national parks, buy a camera permit, turn off flash, keep your distance, and never share exact GPS spots of rare animals.',
+      realLifeExample:
+          'On a safari, switch off your shutter beep and keep silent around birds and tigers so they aren’t stressed.',
       summary:
           'Photography inside national parks and tiger reserves requires entry permits and separate camera fees set by state forest departments. Disturbing, baiting, or using flash on wild animals is illegal, and commercial documentaries require special Chief Wildlife Warden approval.',
       dos: [

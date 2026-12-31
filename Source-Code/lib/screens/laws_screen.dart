@@ -161,6 +161,32 @@ class _LawsScreenState extends State<LawsScreen> {
             ),
           ),
           const SizedBox(height: 10),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+              decoration: BoxDecoration(
+                color: PhotoraColors.electricPurple.withValues(alpha: 0.08),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(
+                  color: PhotoraColors.electricPurple.withValues(alpha: 0.2),
+                ),
+              ),
+              child: const Row(
+                children: [
+                  Icon(Icons.lightbulb_outline_rounded, size: 18, color: PhotoraColors.electricPurple),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Easy Rule: Public view = usually OK • Permit/Consent = ask first • Security/Private = never shoot.',
+                      style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, height: 1.3),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
           Expanded(
             child: topics.isEmpty
                 ? Center(
@@ -256,7 +282,7 @@ class _LawsScreenState extends State<LawsScreen> {
                                   ),
                                   const SizedBox(height: 10),
                                   Text(
-                                    topic.summary,
+                                    topic.simpleSummary,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: textTheme.bodyMedium?.copyWith(

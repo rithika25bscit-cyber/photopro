@@ -139,9 +139,89 @@ class _LawDetailSheetContentState extends State<_LawDetailSheetContent> {
               ),
             ),
             const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.all(15),
+              decoration: BoxDecoration(
+                color: PhotoraColors.emeraldSafe.withValues(alpha: 0.11),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(
+                  color: PhotoraColors.emeraldSafe.withValues(alpha: 0.35),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(Icons.auto_stories_rounded, size: 17, color: PhotoraColors.emeraldSafe),
+                      SizedBox(width: 7),
+                      Text(
+                        'IN SIMPLE WORDS',
+                        style: TextStyle(
+                          color: PhotoraColors.emeraldSafe,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.6,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    topic.simpleSummary,
+                    style: textTheme.bodyLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      height: 1.45,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(15),
+              decoration: BoxDecoration(
+                color: PhotoraColors.oceanBlue.withValues(alpha: 0.10),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(
+                  color: PhotoraColors.oceanBlue.withValues(alpha: 0.32),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(
+                    children: [
+                      Icon(Icons.photo_camera_front_rounded, size: 17, color: PhotoraColors.oceanBlue),
+                      SizedBox(width: 7),
+                      Text(
+                        'REAL-LIFE EXAMPLE',
+                        style: TextStyle(
+                          color: PhotoraColors.oceanBlue,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: 0.6,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    topic.realLifeExample,
+                    style: textTheme.bodyMedium?.copyWith(height: 1.45),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Legal Details',
+              style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            const SizedBox(height: 6),
             Text(
               topic.summary,
-              style: textTheme.bodyLarge?.copyWith(height: 1.5),
+              style: textTheme.bodyMedium?.copyWith(height: 1.5),
             ),
             const SizedBox(height: 20),
             Text(
