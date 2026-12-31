@@ -6,6 +6,7 @@ import 'screens/checker_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/laws_screen.dart';
 import 'screens/quiz_screen.dart';
+import 'screens/splash_screen.dart';
 import 'screens/toolkit_screen.dart';
 import 'services/storage_service.dart';
 import 'theme/app_theme.dart';
@@ -18,6 +19,7 @@ class PhotoraApp extends StatefulWidget {
 }
 
 class _PhotoraAppState extends State<PhotoraApp> {
+  bool _showSplash = true;
   int _selectedIndex = 0;
   bool _isDarkMode = false;
   bool _showQuizFirst = true;
@@ -137,45 +139,62 @@ class _PhotoraAppState extends State<PhotoraApp> {
       ),
     ];
 
+    final mainShell = Scaffold(
+      key: const ValueKey('photora_main_shell'),
+      body: IndexedStack(index: _selectedIndex, children: screens),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home_rounded),
+            label: 'Home',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.menu_book_outlined),
+            selectedIcon: Icon(Icons.menu_book_rounded),
+            label: 'Laws',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.fact_check_outlined),
+            selectedIcon: Icon(Icons.fact_check_rounded),
+            label: 'Check',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.quiz_outlined),
+            selectedIcon: Icon(Icons.quiz_rounded),
+            label: 'Quiz',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.shield_outlined),
+            selectedIcon: Icon(Icons.shield_rounded),
+            label: 'Toolkit',
+          ),
+        ],
+      ),
+    );
+
     return MaterialApp(
       title: 'Photora — Legal Awareness',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _isDarkMode ? ThemeMode.dark : ThemeMode.light,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: screens),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home_rounded),
-              label: 'Home',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.menu_book_outlined),
-              selectedIcon: Icon(Icons.menu_book_rounded),
-              label: 'Laws',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.fact_check_outlined),
-              selectedIcon: Icon(Icons.fact_check_rounded),
-              label: 'Check',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.quiz_outlined),
-              selectedIcon: Icon(Icons.quiz_rounded),
-              label: 'Quiz',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.shield_outlined),
-              selectedIcon: Icon(Icons.shield_rounded),
-              label: 'Toolkit',
-            ),
-          ],
+      home: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 550),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        transitionBuilder: (child, animation) => FadeTransition(
+          opacity: animation,
+          child: child,
         ),
+        child: _showSplash
+            ? SplashScreen(
+                key: const ValueKey('photora_splash'),
+                onComplete: () => setState(() => _showSplash = false),
+              )
+            : mainShell,
       ),
     );
   }

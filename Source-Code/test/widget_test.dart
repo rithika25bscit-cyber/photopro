@@ -5,9 +5,14 @@ import 'package:photora/models/law_topic.dart';
 import 'package:photora/models/scenario_check.dart';
 
 void main() {
-  testWidgets('Photora app shell renders five navigation tabs', (tester) async {
+  testWidgets('Photora splash screen renders and transitions to tabs', (tester) async {
     await tester.pumpWidget(const PhotoraApp());
-    expect(find.text('Photora'), findsWidgets);
+    expect(find.text('Photora'), findsOneWidget);
+    expect(find.text('Skip'), findsOneWidget);
+
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Laws'), findsOneWidget);
     expect(find.text('Check'), findsOneWidget);
