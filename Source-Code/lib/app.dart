@@ -34,6 +34,9 @@ class _PhotoraAppState extends State<PhotoraApp> {
   UserSession? _session;
   int _selectedIndex = 0;
   bool _isDarkMode = false;
+  bool _dailyTipsEnabled = true;
+  bool _quizRemindersEnabled = true;
+  bool _legalUpdatesEnabled = true;
   bool _showQuizFirst = true;
   LegalStatus? _lawsStatusFilter;
   String? _lawsCategoryFilter;
@@ -59,8 +62,10 @@ class _PhotoraAppState extends State<PhotoraApp> {
       storage.loadSession(),
       storage.loadCompletedLessons(),
       storage.loadQuizHistory(),
+      storage.loadNotificationPrefs(),
     ]);
     if (!mounted) return;
+    final notifPrefs = results[7] as Map<String, bool>;
     setState(() {
       _bookmarks = results[0] as Set<String>;
       _savedChecks = results[1] as List<SavedCheck>;
@@ -72,6 +77,9 @@ class _PhotoraAppState extends State<PhotoraApp> {
       _session = results[4] as UserSession?;
       _completedLessons = results[5] as Set<String>;
       _quizHistory = results[6] as List<QuizAttempt>;
+      _dailyTipsEnabled = notifPrefs['dailyTips'] ?? true;
+      _quizRemindersEnabled = notifPrefs['quizReminders'] ?? true;
+      _legalUpdatesEnabled = notifPrefs['legalUpdates'] ?? true;
     });
   }
 
@@ -94,6 +102,21 @@ class _PhotoraAppState extends State<PhotoraApp> {
     final next = !_isDarkMode;
     setState(() => _isDarkMode = next);
     StorageService.instance.saveDarkMode(next);
+  }
+
+  void _toggleDailyTips(bool enabled) {
+    setState(() => _dailyTipsEnabled = enabled);
+    StorageService.instance.saveNotificationPref('dailyTips', enabled);
+  }
+
+  void _toggleQuizReminders(bool enabled) {
+    setState(() => _quizRemindersEnabled = enabled);
+    StorageService.instance.saveNotificationPref('quizReminders', enabled);
+  }
+
+  void _toggleLegalUpdates(bool enabled) {
+    setState(() => _legalUpdatesEnabled = enabled);
+    StorageService.instance.saveNotificationPref('legalUpdates', enabled);
   }
 
   void _toggleBookmark(String id) {
@@ -208,11 +231,19 @@ class _PhotoraAppState extends State<PhotoraApp> {
       ),
       ToolkitScreen(
         session: _session,
+        isDarkMode: _isDarkMode,
+        dailyTipsEnabled: _dailyTipsEnabled,
+        quizRemindersEnabled: _quizRemindersEnabled,
+        legalUpdatesEnabled: _legalUpdatesEnabled,
         savedChecks: _savedChecks,
         bookmarksCount: _bookmarks.length,
         completedLessons: _completedLessons,
         quizHistory: _quizHistory,
         highScore: _highScore,
+        onToggleTheme: _toggleTheme,
+        onToggleDailyTips: _toggleDailyTips,
+        onToggleQuizReminders: _toggleQuizReminders,
+        onToggleLegalUpdates: _toggleLegalUpdates,
         onClearChecks: _clearChecks,
         onRemoveCheck: _removeCheck,
         onClearQuizHistory: _clearQuizHistory,

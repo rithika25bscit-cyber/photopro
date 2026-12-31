@@ -17,6 +17,9 @@ class StorageService {
   static const _completedLessonsKey = 'photora_completed_lessons_v1';
   static const _quizHistoryKey = 'photora_quiz_history_v1';
   static const _darkModeKey = 'photora_dark_mode_v1';
+  static const _dailyTipsNotifKey = 'photora_notif_daily_tips_v1';
+  static const _quizNotifKey = 'photora_notif_quiz_reminders_v1';
+  static const _lawUpdatesNotifKey = 'photora_notif_law_updates_v1';
   static const _sessionKey = 'photora_session_v1';
   static const _accountsKey = 'photora_accounts_v1';
 
@@ -98,6 +101,26 @@ class StorageService {
   Future<void> saveDarkMode(bool isDark) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_darkModeKey, isDark);
+  }
+
+  Future<Map<String, bool>> loadNotificationPrefs() async {
+    final prefs = await SharedPreferences.getInstance();
+    return {
+      'dailyTips': prefs.getBool(_dailyTipsNotifKey) ?? true,
+      'quizReminders': prefs.getBool(_quizNotifKey) ?? true,
+      'legalUpdates': prefs.getBool(_lawUpdatesNotifKey) ?? true,
+    };
+  }
+
+  Future<void> saveNotificationPref(String key, bool enabled) async {
+    final prefs = await SharedPreferences.getInstance();
+    final storageKey = switch (key) {
+      'dailyTips' => _dailyTipsNotifKey,
+      'quizReminders' => _quizNotifKey,
+      'legalUpdates' => _lawUpdatesNotifKey,
+      _ => _dailyTipsNotifKey,
+    };
+    await prefs.setBool(storageKey, enabled);
   }
 
   Future<UserSession?> loadSession() async {

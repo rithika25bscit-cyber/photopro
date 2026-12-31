@@ -11,6 +11,7 @@ import '../widgets/gradient_card.dart';
 import '../widgets/know_your_rights_section.dart';
 import '../widgets/legal_library_section.dart';
 import '../widgets/privacy_consent_section.dart';
+import '../widgets/profile_settings_section.dart';
 import '../widgets/progress_tracker_section.dart';
 import '../widgets/status_badge.dart';
 
@@ -18,11 +19,19 @@ class ToolkitScreen extends StatelessWidget {
   const ToolkitScreen({
     super.key,
     required this.session,
+    required this.isDarkMode,
+    required this.dailyTipsEnabled,
+    required this.quizRemindersEnabled,
+    required this.legalUpdatesEnabled,
     required this.savedChecks,
     required this.bookmarksCount,
     required this.completedLessons,
     required this.quizHistory,
     required this.highScore,
+    required this.onToggleTheme,
+    required this.onToggleDailyTips,
+    required this.onToggleQuizReminders,
+    required this.onToggleLegalUpdates,
     required this.onClearChecks,
     required this.onRemoveCheck,
     required this.onClearQuizHistory,
@@ -30,11 +39,19 @@ class ToolkitScreen extends StatelessWidget {
   });
 
   final UserSession? session;
+  final bool isDarkMode;
+  final bool dailyTipsEnabled;
+  final bool quizRemindersEnabled;
+  final bool legalUpdatesEnabled;
   final List<SavedCheck> savedChecks;
   final int bookmarksCount;
   final Set<String> completedLessons;
   final List<QuizAttempt> quizHistory;
   final int highScore;
+  final VoidCallback onToggleTheme;
+  final ValueChanged<bool> onToggleDailyTips;
+  final ValueChanged<bool> onToggleQuizReminders;
+  final ValueChanged<bool> onToggleLegalUpdates;
   final VoidCallback onClearChecks;
   final ValueChanged<String> onRemoveCheck;
   final VoidCallback onClearQuizHistory;
@@ -68,40 +85,24 @@ class ToolkitScreen extends StatelessWidget {
             'Pocket rights card, polite scripts, saved checks & India helplines',
             style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
           ),
-          if (session != null) ...[
-            const SizedBox(height: 16),
-            Card(
-              child: ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: (session!.isGuest
-                          ? PhotoraColors.peacockTeal
-                          : PhotoraColors.royalIndigo)
-                      .withValues(alpha: 0.14),
-                  child: Icon(
-                    session!.isGuest ? Icons.explore_rounded : Icons.person_rounded,
-                    color: session!.isGuest
-                        ? PhotoraColors.peacockTeal
-                        : PhotoraColors.royalIndigo,
-                  ),
-                ),
-                title: Text(
-                  session!.displayName,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-                subtitle: Text(
-                  session!.isGuest
-                      ? 'Guest mode • ${session!.photographerType}'
-                      : '${session!.photographerType}${session!.city.isNotEmpty ? ' • ${session!.city}' : ''}',
-                  style: textTheme.bodySmall,
-                ),
-                trailing: TextButton.icon(
-                  onPressed: onSignOut,
-                  icon: const Icon(Icons.logout_rounded, size: 17),
-                  label: Text(session!.isGuest ? 'Sign In' : 'Sign Out'),
-                ),
-              ),
-            ),
-          ],
+          const SizedBox(height: 16),
+          ProfileSettingsSection(
+            session: session,
+            isDarkMode: isDarkMode,
+            dailyTipsEnabled: dailyTipsEnabled,
+            quizRemindersEnabled: quizRemindersEnabled,
+            legalUpdatesEnabled: legalUpdatesEnabled,
+            completedLessonsCount: completedLessons.length,
+            quizCount: quizHistory.length,
+            bookmarksCount: bookmarksCount,
+            savedChecksCount: savedChecks.length,
+            highScore: highScore,
+            onToggleTheme: onToggleTheme,
+            onToggleDailyTips: onToggleDailyTips,
+            onToggleQuizReminders: onToggleQuizReminders,
+            onToggleLegalUpdates: onToggleLegalUpdates,
+            onSignOut: onSignOut,
+          ),
           const SizedBox(height: 18),
           ProgressTrackerSection(
             completedLessons: completedLessons,
