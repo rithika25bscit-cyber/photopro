@@ -4,6 +4,46 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e0d241e] - 2026-12-31 13:15:30 IST
+
+- **Progression**: `97bf378` --> `e0d241e`
+- **Old Commit Hash**: `97bf378`
+- **New Commit Hash**: `e0d241e`
+- **Timestamp (IST)**: `2026-12-31 13:15:30 IST`
+- **Commit Message**: `feat(profile): add user profile, settings, dark mode toggle, and notification prefs`
+
+### Progression Summary
+Created `ProfileSettingsSection` (`Source-Code/lib/widgets/profile_settings_section.dart`) with a glassmorphic user profile header (gradient avatar ring, Member/Guest badge, role/city/email, and live stats for `Lessons`, `Quizzes`, `Saved`, and `Best`).
+Added an **Appearance** dark mode switch and a **Notifications** section with three persisted toggles (`Daily Legal Tips`, `Quiz Streak Reminders`, `Law & Safety Alerts`) backed by `StorageService` via `SharedPreferences`.
+Wired preferences and sign-out actions through `PhotoraApp` and replaced the basic profile card in `ToolkitScreen`.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All profile, settings, dark mode, and notification preference updates were added inside `Source-Code/lib/`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
+## [97bf378] - 2026-12-31 13:12:00 IST
+
+- **Progression**: `797d8ef` --> `e624a38` --> `97bf378`
+- **Old Commit Hash**: `797d8ef`
+- **New Commit Hash**: `97bf378`
+- **Timestamp (IST)**: `2026-12-31 13:12:00 IST`
+- **Commit Message**: `feat(rewards): add animated achievement badges, XP tier card, and unlock dialogs`
+
+### Progression Summary
+Created `AchievementsSection` (`Source-Code/lib/widgets/achievements_section.dart`) featuring 8 unlockable photography law badges (`First Lesson`, `Bookworm`, `Field Scout`, `Quiz Starter`, `High Scorer`, `Halfway Hero`, `Quiz Veteran`, `Law Master`) with XP rewards.
+Added a gradient **XP Tier Card** (`Rookie Lens` → `Active Explorer` → `Rights Guardian` → `Photora Master`) with animated progress bar, staggered elastic badge entrances, and tappable badge unlock popups.
+Integrated `AchievementsSection` inside `ToolkitScreen` below `ProgressTrackerSection`, wired with live bookmark counts in `PhotoraApp`.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All achievement badge components and wiring were added inside `Source-Code/lib/`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
 ## [797d8ef] - 2026-12-31 13:11:00 IST
 
 - **Progression**: `06ee47b` --> `25f4110` --> `797d8ef`
