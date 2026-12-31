@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/photora_data.dart';
 import '../models/scenario_check.dart';
 import '../theme/app_theme.dart';
+import '../widgets/real_life_situations_section.dart';
 import '../widgets/status_badge.dart';
 
 class CheckerScreen extends StatefulWidget {
@@ -234,6 +235,8 @@ class _CheckerScreenState extends State<CheckerScreen> {
             style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
             textAlign: TextAlign.center,
           ),
+          const SizedBox(height: 24),
+          const RealLifeSituationsSection(),
         ],
       ),
     );
