@@ -52,6 +52,38 @@ Instead of dense legal PDFs, Photora pairs vibrant glassmorphic UI with plain-En
 
 ---
 
+## Project Structure
+
+```text
+Photora/
+│
+├── Source-Code/
+│   ├── android/
+│   ├── web/
+│   ├── assets/
+│   │   ├── images/
+│   │   ├── icons/
+│   │   └── fonts/
+│   │
+│   ├── lib/
+│   │   ├── main.dart
+│   │   ├── screens/
+│   │   ├── widgets/
+│   │   ├── models/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   └── theme/
+│   │
+│   ├── test/
+│   ├── pubspec.yaml
+│   └── analysis_options.yaml
+│
+├── README.md
+└── LICENSE
+```
+
+---
+
 ## How to Run
 
 ```bash
