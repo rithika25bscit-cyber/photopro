@@ -9,6 +9,8 @@ Future<void> showLawDetailSheet({
   required LawTopic topic,
   required bool isBookmarked,
   required VoidCallback onToggleBookmark,
+  bool isCompleted = false,
+  VoidCallback? onToggleCompleted,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -21,6 +23,8 @@ Future<void> showLawDetailSheet({
       topic: topic,
       initialBookmarked: isBookmarked,
       onToggleBookmark: onToggleBookmark,
+      initialCompleted: isCompleted,
+      onToggleCompleted: onToggleCompleted,
     ),
   );
 }
@@ -30,11 +34,15 @@ class _LawDetailSheetContent extends StatefulWidget {
     required this.topic,
     required this.initialBookmarked,
     required this.onToggleBookmark,
+    required this.initialCompleted,
+    required this.onToggleCompleted,
   });
 
   final LawTopic topic;
   final bool initialBookmarked;
   final VoidCallback onToggleBookmark;
+  final bool initialCompleted;
+  final VoidCallback? onToggleCompleted;
 
   @override
   State<_LawDetailSheetContent> createState() => _LawDetailSheetContentState();
@@ -42,11 +50,13 @@ class _LawDetailSheetContent extends StatefulWidget {
 
 class _LawDetailSheetContentState extends State<_LawDetailSheetContent> {
   late bool _bookmarked;
+  late bool _completed;
 
   @override
   void initState() {
     super.initState();
     _bookmarked = widget.initialBookmarked;
+    _completed = widget.initialCompleted;
   }
 
   @override
@@ -299,6 +309,32 @@ class _LawDetailSheetContentState extends State<_LawDetailSheetContent> {
                 ],
               ),
             ),
+            if (widget.onToggleCompleted != null) ...[
+              const SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  onPressed: () {
+                    setState(() => _completed = !_completed);
+                    widget.onToggleCompleted!();
+                  },
+                  style: FilledButton.styleFrom(
+                    backgroundColor: _completed
+                        ? PhotoraColors.emeraldSafe
+                        : PhotoraColors.electricPurple,
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 14),
+                  ),
+                  icon: Icon(
+                    _completed ? Icons.check_circle_rounded : Icons.task_alt_rounded,
+                  ),
+                  label: Text(
+                    _completed ? 'Lesson Completed' : 'Mark Lesson as Complete',
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
+            ],
           ],
         );
       },

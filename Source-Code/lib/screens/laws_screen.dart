@@ -11,12 +11,16 @@ class LawsScreen extends StatefulWidget {
     super.key,
     required this.bookmarks,
     required this.onToggleBookmark,
+    this.completedLessons = const {},
+    this.onToggleCompleted,
     this.initialStatusFilter,
     this.initialCategoryFilter,
   });
 
   final Set<String> bookmarks;
   final ValueChanged<String> onToggleBookmark;
+  final Set<String> completedLessons;
+  final ValueChanged<String>? onToggleCompleted;
   final LegalStatus? initialStatusFilter;
   final String? initialCategoryFilter;
 
@@ -272,6 +276,10 @@ class _LawsScreenState extends State<LawsScreen> {
                               topic: topic,
                               isBookmarked: isBookmarked,
                               onToggleBookmark: () => widget.onToggleBookmark(topic.id),
+                              isCompleted: widget.completedLessons.contains(topic.id),
+                              onToggleCompleted: widget.onToggleCompleted == null
+                                  ? null
+                                  : () => widget.onToggleCompleted!(topic.id),
                             ),
                             child: Padding(
                               padding: const EdgeInsets.all(16),

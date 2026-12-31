@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/photora_data.dart';
+import '../models/quiz_attempt.dart';
 import '../models/scenario_check.dart';
 import '../models/user_session.dart';
 import '../theme/app_theme.dart';
@@ -9,6 +10,7 @@ import '../widgets/gradient_card.dart';
 import '../widgets/know_your_rights_section.dart';
 import '../widgets/legal_library_section.dart';
 import '../widgets/privacy_consent_section.dart';
+import '../widgets/progress_tracker_section.dart';
 import '../widgets/status_badge.dart';
 
 class ToolkitScreen extends StatelessWidget {
@@ -16,15 +18,23 @@ class ToolkitScreen extends StatelessWidget {
     super.key,
     required this.session,
     required this.savedChecks,
+    required this.completedLessons,
+    required this.quizHistory,
+    required this.highScore,
     required this.onClearChecks,
     required this.onRemoveCheck,
+    required this.onClearQuizHistory,
     required this.onSignOut,
   });
 
   final UserSession? session;
   final List<SavedCheck> savedChecks;
+  final Set<String> completedLessons;
+  final List<QuizAttempt> quizHistory;
+  final int highScore;
   final VoidCallback onClearChecks;
   final ValueChanged<String> onRemoveCheck;
+  final VoidCallback onClearQuizHistory;
   final VoidCallback onSignOut;
 
   void _copyText(BuildContext context, String text, String label) {
@@ -90,6 +100,13 @@ class ToolkitScreen extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 18),
+          ProgressTrackerSection(
+            completedLessons: completedLessons,
+            quizHistory: quizHistory,
+            highScore: highScore,
+            onClearQuizHistory: onClearQuizHistory,
+          ),
+          const SizedBox(height: 22),
           GradientCard(
             colors: const [
               PhotoraColors.electricPurple,

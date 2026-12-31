@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/photora_data.dart';
+import '../models/quiz_attempt.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass_surface.dart';
 import '../widgets/gradient_card.dart';
@@ -16,11 +17,13 @@ class QuizScreen extends StatefulWidget {
     required this.highScore,
     required this.onNewHighScore,
     required this.showQuizFirst,
+    this.onQuizCompleted,
   });
 
   final int highScore;
   final ValueChanged<int> onNewHighScore;
   final bool showQuizFirst;
+  final ValueChanged<QuizAttempt>? onQuizCompleted;
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -78,6 +81,14 @@ class _QuizScreenState extends State<QuizScreen> {
       if (_score > widget.highScore) {
         widget.onNewHighScore(_score);
       }
+      widget.onQuizCompleted?.call(
+        QuizAttempt(
+          score: _score,
+          total: PhotoraData.quizQuestions.length,
+          bestStreak: _bestStreak,
+          timestampIso: DateTime.now().toIso8601String(),
+        ),
+      );
       setState(() => _finished = true);
     }
   }

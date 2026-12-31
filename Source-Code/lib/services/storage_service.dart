@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/quiz_attempt.dart';
 import '../models/scenario_check.dart';
 import '../models/user_session.dart';
 
@@ -13,6 +14,8 @@ class StorageService {
   static const _bookmarksKey = 'photora_bookmarks_v1';
   static const _checksKey = 'photora_saved_checks_v1';
   static const _highScoreKey = 'photora_quiz_high_score_v1';
+  static const _completedLessonsKey = 'photora_completed_lessons_v1';
+  static const _quizHistoryKey = 'photora_quiz_history_v1';
   static const _darkModeKey = 'photora_dark_mode_v1';
   static const _sessionKey = 'photora_session_v1';
   static const _accountsKey = 'photora_accounts_v1';
@@ -53,6 +56,38 @@ class StorageService {
   Future<void> saveQuizHighScore(int score) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_highScoreKey, score);
+  }
+
+  Future<Set<String>> loadCompletedLessons() async {
+    final prefs = await SharedPreferences.getInstance();
+    final list = prefs.getStringList(_completedLessonsKey) ?? const <String>[];
+    return list.toSet();
+  }
+
+  Future<void> saveCompletedLessons(Set<String> ids) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_completedLessonsKey, ids.toList());
+  }
+
+  Future<List<QuizAttempt>> loadQuizHistory() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_quizHistoryKey);
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      final decoded = jsonDecode(raw) as List<dynamic>;
+      return decoded
+          .whereType<Map<String, dynamic>>()
+          .map(QuizAttempt.fromJson)
+          .toList();
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> saveQuizHistory(List<QuizAttempt> history) async {
+    final prefs = await SharedPreferences.getInstance();
+    final trimmed = history.take(15).map((a) => a.toJson()).toList();
+    await prefs.setString(_quizHistoryKey, jsonEncode(trimmed));
   }
 
   Future<bool?> loadDarkMode() async {

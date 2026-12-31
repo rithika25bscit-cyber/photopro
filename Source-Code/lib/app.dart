@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 
 import 'models/law_topic.dart';
+import 'models/quiz_attempt.dart';
 import 'models/scenario_check.dart';
 import 'models/user_session.dart';
 import 'screens/auth/guest_login_screen.dart';
@@ -37,6 +38,8 @@ class _PhotoraAppState extends State<PhotoraApp> {
   LegalStatus? _lawsStatusFilter;
   String? _lawsCategoryFilter;
   Set<String> _bookmarks = {};
+  Set<String> _completedLessons = {};
+  List<QuizAttempt> _quizHistory = [];
   List<SavedCheck> _savedChecks = [];
   int _highScore = 0;
 
@@ -54,6 +57,8 @@ class _PhotoraAppState extends State<PhotoraApp> {
       storage.loadQuizHighScore(),
       storage.loadDarkMode(),
       storage.loadSession(),
+      storage.loadCompletedLessons(),
+      storage.loadQuizHistory(),
     ]);
     if (!mounted) return;
     setState(() {
@@ -65,6 +70,8 @@ class _PhotoraAppState extends State<PhotoraApp> {
         _isDarkMode = savedDark;
       }
       _session = results[4] as UserSession?;
+      _completedLessons = results[5] as Set<String>;
+      _quizHistory = results[6] as List<QuizAttempt>;
     });
   }
 
@@ -122,6 +129,28 @@ class _PhotoraAppState extends State<PhotoraApp> {
     StorageService.instance.saveQuizHighScore(score);
   }
 
+  void _toggleLessonCompleted(String id) {
+    final next = Set<String>.from(_completedLessons);
+    if (next.contains(id)) {
+      next.remove(id);
+    } else {
+      next.add(id);
+    }
+    setState(() => _completedLessons = next);
+    StorageService.instance.saveCompletedLessons(next);
+  }
+
+  void _recordQuizAttempt(QuizAttempt attempt) {
+    final next = [attempt, ..._quizHistory].take(15).toList();
+    setState(() => _quizHistory = next);
+    StorageService.instance.saveQuizHistory(next);
+  }
+
+  void _clearQuizHistory() {
+    setState(() => _quizHistory = []);
+    StorageService.instance.saveQuizHistory(const []);
+  }
+
   void _openLawsWithStatus(LegalStatus status) {
     setState(() {
       _lawsStatusFilter = status;
@@ -165,6 +194,8 @@ class _PhotoraAppState extends State<PhotoraApp> {
       LawsScreen(
         bookmarks: _bookmarks,
         onToggleBookmark: _toggleBookmark,
+        completedLessons: _completedLessons,
+        onToggleCompleted: _toggleLessonCompleted,
         initialStatusFilter: _lawsStatusFilter,
         initialCategoryFilter: _lawsCategoryFilter,
       ),
@@ -173,12 +204,17 @@ class _PhotoraAppState extends State<PhotoraApp> {
         highScore: _highScore,
         onNewHighScore: _updateHighScore,
         showQuizFirst: _showQuizFirst,
+        onQuizCompleted: _recordQuizAttempt,
       ),
       ToolkitScreen(
         session: _session,
         savedChecks: _savedChecks,
+        completedLessons: _completedLessons,
+        quizHistory: _quizHistory,
+        highScore: _highScore,
         onClearChecks: _clearChecks,
         onRemoveCheck: _removeCheck,
+        onClearQuizHistory: _clearQuizHistory,
         onSignOut: _signOut,
       ),
     ];
