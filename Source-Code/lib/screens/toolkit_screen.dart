@@ -6,6 +6,7 @@ import '../models/scenario_check.dart';
 import '../models/user_session.dart';
 import '../theme/app_theme.dart';
 import '../widgets/gradient_card.dart';
+import '../widgets/know_your_rights_section.dart';
 import '../widgets/status_badge.dart';
 
 class ToolkitScreen extends StatelessWidget {
@@ -136,6 +137,8 @@ class ToolkitScreen extends StatelessWidget {
               ],
             ),
           ),
+          const SizedBox(height: 22),
+          const KnowYourRightsSection(),
           const SizedBox(height: 22),
           Text(
             'Polite De-Escalation Scripts',

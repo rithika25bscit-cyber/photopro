@@ -862,6 +862,59 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
 
+          const SizedBox(height: 18),
+
+          // Know Your Rights Quick Banner
+          GradientCard(
+            colors: const [
+              PhotoraColors.electricPurple,
+              PhotoraColors.neonPink,
+              PhotoraColors.sunsetOrange,
+            ],
+            borderRadius: 22,
+            padding: const EdgeInsets.all(18),
+            onTap: () => widget.onNavigate(4),
+            child: Row(
+              children: [
+                Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.22),
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: const Icon(Icons.balance_rounded, color: Colors.white, size: 26),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Know Your Rights',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 16.5,
+                          fontWeight: FontWeight.w900,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        'Simple legal awareness, privacy ethics & polite scripts',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.90),
+                          fontSize: 12.5,
+                          height: 1.3,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const Icon(Icons.arrow_forward_rounded, color: Colors.white),
+              ],
+            ),
+          ),
+
           if (bookmarkedTopics.isNotEmpty) ...[
             const SizedBox(height: 20),
             Row(
