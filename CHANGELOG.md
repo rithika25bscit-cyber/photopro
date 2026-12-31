@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8d737db] - 2026-12-31 14:58:00 IST
+
+- **Progression**: `2cf1960` --> `1f355d3` --> `8d737db`
+- **Old Commit Hash**: `2cf1960`
+- **New Commit Hash**: `8d737db`
+- **Timestamp (IST)**: `2026-12-31 14:58:00 IST`
+- **Commit Message**: `fix(ui,test): wrap GlassSurface child in transparent Material and mock prefs in tests`
+
+### Progression Summary
+Installed **Flutter 3.50.4** (Dart 3.14.4), **Microsoft OpenJDK 17**, and **Android SDK** (`platform-tools`, `android-35`, `android-36`, `build-tools 36.0.0`, `CMake 3.22.1`) in `D:\dev\`.
+Fixed `GlassSurface` by wrapping its child in `Material(type: MaterialType.transparency)` so `ListTile` ink splashes and backgrounds render cleanly without Flutter assertions.
+Updated `test/widget_test.dart` with `SharedPreferences.setMockInitialValues({})` and `ensureVisible` scrolling so all **5/5 tests pass**, verified `flutter analyze` (**0 issues**), and built the release APK (`apk/photora-1.0.0.apk`, **49.22 MB**).
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+Only `glass_surface.dart`, `widget_test.dart`, and `pubspec.lock` were committed; the compiled 49.22 MB release APK is kept locally in `apk/photora-1.0.0.apk`.
+
+---
+
 ## [2cf1960] - 2026-12-31 13:22:00 IST
 
 - **Progression**: `f840a9a` --> `81d099d` --> `2cf1960`
