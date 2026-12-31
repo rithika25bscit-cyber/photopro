@@ -6,6 +6,7 @@ import '../models/quiz_attempt.dart';
 import '../models/scenario_check.dart';
 import '../models/user_session.dart';
 import '../theme/app_theme.dart';
+import '../widgets/achievements_section.dart';
 import '../widgets/gradient_card.dart';
 import '../widgets/know_your_rights_section.dart';
 import '../widgets/legal_library_section.dart';
@@ -18,6 +19,7 @@ class ToolkitScreen extends StatelessWidget {
     super.key,
     required this.session,
     required this.savedChecks,
+    required this.bookmarksCount,
     required this.completedLessons,
     required this.quizHistory,
     required this.highScore,
@@ -29,6 +31,7 @@ class ToolkitScreen extends StatelessWidget {
 
   final UserSession? session;
   final List<SavedCheck> savedChecks;
+  final int bookmarksCount;
   final Set<String> completedLessons;
   final List<QuizAttempt> quizHistory;
   final int highScore;
@@ -105,6 +108,14 @@ class ToolkitScreen extends StatelessWidget {
             quizHistory: quizHistory,
             highScore: highScore,
             onClearQuizHistory: onClearQuizHistory,
+          ),
+          const SizedBox(height: 22),
+          AchievementsSection(
+            completedLessonsCount: completedLessons.length,
+            bookmarksCount: bookmarksCount,
+            savedChecksCount: savedChecks.length,
+            quizHistory: quizHistory,
+            highScore: highScore,
           ),
           const SizedBox(height: 22),
           GradientCard(

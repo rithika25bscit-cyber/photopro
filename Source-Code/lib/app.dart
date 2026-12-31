@@ -209,6 +209,7 @@ class _PhotoraAppState extends State<PhotoraApp> {
       ToolkitScreen(
         session: _session,
         savedChecks: _savedChecks,
+        bookmarksCount: _bookmarks.length,
         completedLessons: _completedLessons,
         quizHistory: _quizHistory,
         highScore: _highScore,
