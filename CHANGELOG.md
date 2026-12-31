@@ -4,6 +4,65 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6285c98] - 2026-12-31 13:06:30 IST
+
+- **Progression**: `ea33be8` --> `146859b` --> `6285c98`
+- **Old Commit Hash**: `ea33be8`
+- **New Commit Hash**: `6285c98`
+- **Timestamp (IST)**: `2026-12-31 13:06:30 IST`
+- **Commit Message**: `feat(quiz): enhance 10-question quiz with streak, share score, and full answer review`
+
+### Progression Summary
+Upgraded the existing 10-question interactive **Legal Quiz** in `QuizScreen` with live answer streak badges (`🔥 X streak`), best-streak tracking, and a `Share Score` button that copies the formatted score card to clipboard.
+Redesigned the Final Score card with the 4-stop `heroGradient` and summary chips (`Correct`, `Wrong`, `Streak`).
+Added a complete **Answer Review (10 Questions)** glassmorphic list below the score card displaying each question, right/wrong status, correct answer, plain-English explanation, and legal citation.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All quiz enhancements were applied directly in `Source-Code/lib/screens/quiz_screen.dart`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
+## [ea33be8] - 2026-12-31 13:04:00 IST
+
+- **Progression**: `b1a2567` --> `c7773f3` --> `ea33be8`
+- **Old Commit Hash**: `b1a2567`
+- **New Commit Hash**: `ea33be8`
+- **Timestamp (IST)**: `2026-12-31 13:04:00 IST`
+- **Commit Message**: `feat(library): add legal reference library with verified Indian law portals`
+
+### Progression Summary
+Created `LegalLibraryData` (`Source-Code/lib/data/legal_library_data.dart`) containing **12 verified Indian government portals and statutory repositories** across `Statutes`, `Aviation & Drones`, `Heritage & Wildlife`, and `Safety & Rights` (Constitution of India, India Code, Copyright Office, DGCA Digital Sky, DGCA, BCAS, ASI, MoEFCC, Indian Railways, Cyber Crime Portal, ECI, and NCPCR).
+Built `LegalLibrarySection` (`Source-Code/lib/widgets/legal_library_section.dart`) with category filter chips, `OFFICIAL` verification badge, glassmorphic cards, and tap-to-copy official `.gov.in` / `.nic.in` links.
+Integrated `LegalLibrarySection` inside `ToolkitScreen` right above the educational legal disclaimer.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All reference library data and UI components were added inside `Source-Code/lib/`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
+## [64dbef7] - 2026-12-31 13:05:00 IST
+
+- **Progression**: `ea33be8` --> `146859b` --> `64dbef7`
+- **Old Commit Hash**: `ea33be8`
+- **New Commit Hash**: `64dbef7`
+- **Timestamp (IST)**: `2026-12-31 13:05:00 IST`
+- **Commit Message**: `feat(quiz): expand interactive legal awareness quiz to 30 questions`
+
+### Progression Summary
+Expanded `PhotoraData.quizQuestions` from 10 to **30 interactive legal awareness questions** covering Article 19(1)(a)/19(2), Article 21 privacy, BCAS/CISF airport rules, polling booths, Railways & Metro, BNS Sec. 77, malls, DGCA Drone Rules (400 ft AGL & UIN), model releases, hospitals, copyright & RAW proof, ASI flash rules, helplines (`112`, `1098`, `1930`), police distance, boarding pass safety, wildlife laws, and polite ethics.
+Each question includes 4 choices, live score tracking, detailed plain-English explanations, and legal citations inside `QuizScreen`.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All new quiz questions and explanations were added directly in `Source-Code/lib/data/photora_data.dart`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
 ## [ea33be8] - 2026-12-31 13:04:00 IST
 
 - **Progression**: `b1a2567` --> `c7773f3` --> `ea33be8`
