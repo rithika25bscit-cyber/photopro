@@ -607,6 +607,286 @@ abstract final class PhotoraData {
           'Removing exact GPS coordinates protects rare and endangered wildlife from illegal tracking and poaching.',
       citation: 'Wild Life (Protection) Act Ethics',
     ),
+    QuizQuestion(
+      id: 'q11',
+      question: 'Which Article lists the reasonable restrictions on freedom of expression under Article 19(1)(a)?',
+      options: [
+        'Article 19(2)',
+        'Article 24',
+        'Article 44',
+        'Article 51A',
+      ],
+      correctIndex: 0,
+      explanation:
+          'Article 19(2) allows reasonable restrictions for sovereignty, national security, public order, decency, morality, and defamation.',
+      citation: 'Constitution of India — Art. 19(2)',
+    ),
+    QuizQuestion(
+      id: 'q12',
+      question: 'Which agency regulates aviation security restrictions inside Indian airports?',
+      options: [
+        'ASI',
+        'BCAS & CISF',
+        'NCERT',
+        'SEBI',
+      ],
+      correctIndex: 1,
+      explanation:
+          'The Bureau of Civil Aviation Security (BCAS) sets security rules enforced by CISF at airport checkpoints, immigration, and runways.',
+      citation: 'BCAS / CISF Guidelines',
+    ),
+    QuizQuestion(
+      id: 'q13',
+      question: 'Are you allowed to photograph your EVM ballot screen inside a polling booth in India?',
+      options: [
+        'Yes, for social media stories',
+        'Yes, with flash turned off',
+        'No, secret ballot rules strictly forbid it',
+        'Only if you are a first-time voter',
+      ],
+      correctIndex: 2,
+      explanation:
+          'Election secrecy rules prohibit taking photos inside voting booths. Take a celebratory inked-finger selfie outside the polling centre instead.',
+      citation: 'Election Commission Secrecy Norms',
+    ),
+    QuizQuestion(
+      id: 'q14',
+      question: 'What permission is needed for a commercial DSLR shoot with tripods on an Indian Railway platform?',
+      options: [
+        'None if you buy a platform ticket',
+        'Prior permission from the DRM / Railways PRO',
+        'Only a selfie stick license',
+        'A mall security pass',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Professional, tripod, and commercial filming at railway stations requires formal approval from the Divisional Railway Manager (DRM) or PRO.',
+      citation: 'Indian Railways Photography Guidelines',
+    ),
+    QuizQuestion(
+      id: 'q15',
+      question: 'What is generally true about photography inside city Metro stations across India?',
+      options: [
+        'Reels are allowed on all tracks',
+        'Most Metro networks restrict photography and filming',
+        'Drones are allowed underground',
+        'Flash is mandatory inside coaches',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Most Indian Metro systems ban photography on platforms and inside coaches for passenger safety and security unless formally permitted.',
+      citation: 'Metro Rail Security Guidelines',
+    ),
+    QuizQuestion(
+      id: 'q16',
+      question: 'Which section of the Bharatiya Nyaya Sanhita (BNS), 2023 criminalizes voyeurism?',
+      options: [
+        'Section 77',
+        'Section 10',
+        'Section 150',
+        'Section 300',
+      ],
+      correctIndex: 0,
+      explanation:
+          'Section 77 of the BNS, 2023 penalizes watching or capturing images of a woman engaging in a private act where privacy is expected.',
+      citation: 'BNS, 2023 — Sec. 77',
+    ),
+    QuizQuestion(
+      id: 'q17',
+      question: 'Are shopping malls, hotels, and cafes treated as unlimited public streets for photography?',
+      options: [
+        'Yes, always',
+        'No, they are private properties that may set camera rules',
+        'Only on Sundays',
+        'Only for vloggers',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Malls, cafes, and hotels are privately owned spaces open by invitation. Management can restrict photography or ask you to obtain permission.',
+      citation: 'Private Property Rights',
+    ),
+    QuizQuestion(
+      id: 'q18',
+      question: 'Under DGCA Drone Rules 2021, what is the standard maximum altitude in a Green Zone?',
+      options: [
+        '50 ft AGL',
+        '400 ft AGL',
+        '2,000 ft AGL',
+        '10,000 ft AGL',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Green Zone flights are generally permitted up to 400 ft above ground level (AGL), subject to local safety and privacy rules.',
+      citation: 'DGCA Drone Rules, 2021',
+    ),
+    QuizQuestion(
+      id: 'q19',
+      question: 'What is a UIN in the context of Indian drone photography?',
+      options: [
+        'Universal Image Number',
+        'Unique Identification Number for a registered drone',
+        'Urban Instagram Network',
+        'User Internet Node',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Most non-nano drones in India must be registered on Digital Sky and assigned a Unique Identification Number (UIN).',
+      citation: 'DGCA Drone Rules, 2021',
+    ),
+    QuizQuestion(
+      id: 'q20',
+      question: 'Which document is best practice before using a stranger’s recognizable face in a paid advertisement?',
+      options: [
+        'A signed model release',
+        'A train ticket',
+        'A movie stub',
+        'No permission is ever needed',
+      ],
+      correctIndex: 0,
+      explanation:
+          'A signed model release protects both the subject and photographer when using identifiable portraits in ads or commercial licensing.',
+      citation: 'Art. 21 Privacy & Commercial Law',
+    ),
+    QuizQuestion(
+      id: 'q21',
+      question: 'What is the safest ethical approach when photographing inside a hospital ward or ICU?',
+      options: [
+        'Film patients without interrupting them',
+        'Get written hospital PRO permission and explicit patient consent',
+        'Use bright flash for clarity',
+        'Post live location stories immediately',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Hospitals protect patient dignity and confidentiality under Article 21. Never film patients or records without clear approval.',
+      citation: 'Art. 21 — Patient Privacy',
+    ),
+    QuizQuestion(
+      id: 'q22',
+      question: 'Does giving credit or tagging a photographer on Instagram let you repost their photo without permission?',
+      options: [
+        'Yes, tagging replaces copyright',
+        'No, credit alone is not a license',
+        'Yes, if you use a hashtag',
+        'Yes, for commercial ads',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Under the Copyright Act 1957, photos remain protected by the creator’s copyright. Always obtain permission or a valid license.',
+      citation: 'Copyright Act, 1957',
+    ),
+    QuizQuestion(
+      id: 'q23',
+      question: 'Why is flash photography discouraged inside ancient caves, murals, and museums?',
+      options: [
+        'It makes walls taller',
+        'It can damage fragile pigments and disturb visitors',
+        'It deletes memory cards',
+        'It violates traffic laws',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Strong repeated flashes accelerate fading of delicate heritage artworks and murals, which is why ASI restricts flash in sensitive interiors.',
+      citation: 'AMASR Rules, 1959',
+    ),
+    QuizQuestion(
+      id: 'q24',
+      question: 'Which pan-India emergency number connects to Police, Fire, and Ambulance?',
+      options: [
+        '112',
+        '199',
+        '411',
+        '999',
+      ],
+      correctIndex: 0,
+      explanation:
+          '112 is India’s single unified emergency response helpline available 24x7 across states.',
+      citation: 'Emergency Response Support System',
+    ),
+    QuizQuestion(
+      id: 'q25',
+      question: 'What is India’s dedicated 24x7 helpline for child protection and assistance?',
+      options: [
+        '1098',
+        '1363',
+        '1001',
+        '1800',
+      ],
+      correctIndex: 0,
+      explanation:
+          'Childline India (1098) is a 24x7 toll-free emergency helpline dedicated to supporting children in need of care and protection.',
+      citation: 'Childline India / NCPCR',
+    ),
+    QuizQuestion(
+      id: 'q26',
+      question: 'When documenting police work in a public street, what rule should you always follow?',
+      options: [
+        'Block traffic to get closer',
+        'Stay back behind cordons and never obstruct official duties',
+        'Enter the police lock-up to film',
+        'Argue loudly to draw attention',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Keep a safe, non-interfering distance and communicate politely. Obstructing active duties or entering restricted operational zones can be stopped.',
+      citation: 'Public Order & Art. 19(2)',
+    ),
+    QuizQuestion(
+      id: 'q27',
+      question: 'Why should you avoid posting photos of boarding passes showing barcodes or QR codes?',
+      options: [
+        'They blur easily',
+        'They can expose your PNR, email, and personal travel details',
+        'Airlines delete them automatically',
+        'They lower follower counts',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Boarding pass barcodes contain sensitive personal booking data that can be misused to access itineraries or personal information.',
+      citation: 'Personal Data Safety Tips',
+    ),
+    QuizQuestion(
+      id: 'q28',
+      question: 'Which Act governs wildlife sanctuary permits and bans harassing or baiting wild animals?',
+      options: [
+        'Wild Life (Protection) Act, 1972',
+        'Companies Act, 2013',
+        'Trademark Act, 1999',
+        'RTI Act, 2005',
+      ],
+      correctIndex: 0,
+      explanation:
+          'The Wild Life (Protection) Act, 1972 protects wild animals and habitats; commercial shoots inside reserves require Chief Wildlife Warden approval.',
+      citation: 'Wild Life (Protection) Act, 1972',
+    ),
+    QuizQuestion(
+      id: 'q29',
+      question: 'What is the best first response if a stranger politely asks you not to take their portrait?',
+      options: [
+        'Keep clicking rapidly',
+        'Smile, lower your camera, and respect their privacy',
+        'Demand their ID card',
+        'Post the photo anyway with their name',
+      ],
+      correctIndex: 1,
+      explanation:
+          'Respecting a polite "no" de-escalates tension immediately and reflects ethical, responsible photography in India.',
+      citation: 'Photora Ethics Guide',
+    ),
+    QuizQuestion(
+      id: 'q30',
+      question: 'Which proof helps demonstrate you originally created a photograph if someone steals it online?',
+      options: [
+        'Original RAW file with EXIF timestamp',
+        'A screenshot of someone else’s repost',
+        'Deleting the original file immediately',
+        'Renaming the file to "final.jpg"',
+      ],
+      correctIndex: 0,
+      explanation:
+          'Keeping original RAW files with camera EXIF metadata and timestamps provides strong evidence of authorship in copyright disputes.',
+      citation: 'Copyright Act, 1957 Best Practice',
+    ),
   ];
 
   static const List<MythItem> myths = [
