@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/photora_data.dart';
 import '../models/law_topic.dart';
+import '../models/user_session.dart';
 import '../theme/app_theme.dart';
 import '../widgets/gradient_card.dart';
 import '../widgets/law_detail_sheet.dart';
@@ -10,6 +11,7 @@ import '../widgets/status_badge.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
     super.key,
+    required this.session,
     required this.bookmarks,
     required this.highScore,
     required this.savedCheckCount,
@@ -21,6 +23,7 @@ class HomeScreen extends StatefulWidget {
     required this.onOpenQuizTab,
   });
 
+  final UserSession? session;
   final Set<String> bookmarks;
   final int highScore;
   final int savedCheckCount;
@@ -95,7 +98,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900),
                     ),
                     Text(
-                      'India Photography Law Guide',
+                      widget.session == null
+                          ? 'India Photography Law Guide'
+                          : 'Hi, ${widget.session!.firstName} • ${widget.session!.isGuest ? 'Guest' : widget.session!.photographerType}',
                       style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                         fontWeight: FontWeight.w600,

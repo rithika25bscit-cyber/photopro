@@ -2,6 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import 'models/law_topic.dart';
 import 'models/scenario_check.dart';
+import 'models/user_session.dart';
+import 'screens/auth/guest_login_screen.dart';
+import 'screens/auth/login_screen.dart';
+import 'screens/auth/signup_screen.dart';
 import 'screens/checker_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/laws_screen.dart';
@@ -18,8 +22,12 @@ class PhotoraApp extends StatefulWidget {
   State<PhotoraApp> createState() => _PhotoraAppState();
 }
 
+enum _AuthPage { login, signup, guest }
+
 class _PhotoraAppState extends State<PhotoraApp> {
   bool _showSplash = true;
+  _AuthPage _authPage = _AuthPage.login;
+  UserSession? _session;
   int _selectedIndex = 0;
   bool _isDarkMode = false;
   bool _showQuizFirst = true;
@@ -41,6 +49,7 @@ class _PhotoraAppState extends State<PhotoraApp> {
       storage.loadChecks(),
       storage.loadQuizHighScore(),
       storage.loadDarkMode(),
+      storage.loadSession(),
     ]);
     if (!mounted) return;
     setState(() {
@@ -51,6 +60,22 @@ class _PhotoraAppState extends State<PhotoraApp> {
       if (savedDark != null) {
         _isDarkMode = savedDark;
       }
+      _session = results[4] as UserSession?;
+    });
+  }
+
+  void _onAuthenticated(UserSession session) {
+    setState(() {
+      _session = session;
+      _selectedIndex = 0;
+    });
+  }
+
+  void _signOut() {
+    StorageService.instance.clearSession();
+    setState(() {
+      _session = null;
+      _authPage = _AuthPage.login;
     });
   }
 
@@ -111,6 +136,7 @@ class _PhotoraAppState extends State<PhotoraApp> {
   Widget build(BuildContext context) {
     final screens = <Widget>[
       HomeScreen(
+        session: _session,
         bookmarks: _bookmarks,
         highScore: _highScore,
         savedCheckCount: _savedChecks.length,
@@ -133,9 +159,11 @@ class _PhotoraAppState extends State<PhotoraApp> {
         showQuizFirst: _showQuizFirst,
       ),
       ToolkitScreen(
+        session: _session,
         savedChecks: _savedChecks,
         onClearChecks: _clearChecks,
         onRemoveCheck: _removeCheck,
+        onSignOut: _signOut,
       ),
     ];
 
@@ -175,6 +203,40 @@ class _PhotoraAppState extends State<PhotoraApp> {
       ),
     );
 
+    Widget activeView;
+    if (_showSplash) {
+      activeView = SplashScreen(
+        key: const ValueKey('photora_splash'),
+        onComplete: () => setState(() => _showSplash = false),
+      );
+    } else if (_session == null) {
+      switch (_authPage) {
+        case _AuthPage.login:
+          activeView = LoginScreen(
+            key: const ValueKey('photora_login'),
+            onAuthenticated: _onAuthenticated,
+            onGoToSignup: () => setState(() => _authPage = _AuthPage.signup),
+            onGoToGuest: () => setState(() => _authPage = _AuthPage.guest),
+          );
+        case _AuthPage.signup:
+          activeView = SignupScreen(
+            key: const ValueKey('photora_signup'),
+            onAuthenticated: _onAuthenticated,
+            onGoToLogin: () => setState(() => _authPage = _AuthPage.login),
+            onGoToGuest: () => setState(() => _authPage = _AuthPage.guest),
+          );
+        case _AuthPage.guest:
+          activeView = GuestLoginScreen(
+            key: const ValueKey('photora_guest'),
+            onAuthenticated: _onAuthenticated,
+            onGoToLogin: () => setState(() => _authPage = _AuthPage.login),
+            onGoToSignup: () => setState(() => _authPage = _AuthPage.signup),
+          );
+      }
+    } else {
+      activeView = mainShell;
+    }
+
     return MaterialApp(
       title: 'Photora — Legal Awareness',
       debugShowCheckedModeBanner: false,
@@ -182,19 +244,14 @@ class _PhotoraAppState extends State<PhotoraApp> {
       darkTheme: AppTheme.dark,
       themeMode: _isDarkMode ? ThemeMode.dark : ThemeMode.light,
       home: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 550),
+        duration: const Duration(milliseconds: 500),
         switchInCurve: Curves.easeOutCubic,
         switchOutCurve: Curves.easeInCubic,
         transitionBuilder: (child, animation) => FadeTransition(
           opacity: animation,
           child: child,
         ),
-        child: _showSplash
-            ? SplashScreen(
-                key: const ValueKey('photora_splash'),
-                onComplete: () => setState(() => _showSplash = false),
-              )
-            : mainShell,
+        child: activeView,
       ),
     );
   }

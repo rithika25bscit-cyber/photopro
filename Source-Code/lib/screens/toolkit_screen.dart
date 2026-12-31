@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/photora_data.dart';
 import '../models/scenario_check.dart';
+import '../models/user_session.dart';
 import '../theme/app_theme.dart';
 import '../widgets/gradient_card.dart';
 import '../widgets/status_badge.dart';
@@ -10,14 +11,18 @@ import '../widgets/status_badge.dart';
 class ToolkitScreen extends StatelessWidget {
   const ToolkitScreen({
     super.key,
+    required this.session,
     required this.savedChecks,
     required this.onClearChecks,
     required this.onRemoveCheck,
+    required this.onSignOut,
   });
 
+  final UserSession? session;
   final List<SavedCheck> savedChecks;
   final VoidCallback onClearChecks;
   final ValueChanged<String> onRemoveCheck;
+  final VoidCallback onSignOut;
 
   void _copyText(BuildContext context, String text, String label) {
     Clipboard.setData(ClipboardData(text: text));
@@ -47,6 +52,40 @@ class ToolkitScreen extends StatelessWidget {
             'Pocket rights card, polite scripts, saved checks & India helplines',
             style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
           ),
+          if (session != null) ...[
+            const SizedBox(height: 16),
+            Card(
+              child: ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: (session!.isGuest
+                          ? PhotoraColors.peacockTeal
+                          : PhotoraColors.royalIndigo)
+                      .withValues(alpha: 0.14),
+                  child: Icon(
+                    session!.isGuest ? Icons.explore_rounded : Icons.person_rounded,
+                    color: session!.isGuest
+                        ? PhotoraColors.peacockTeal
+                        : PhotoraColors.royalIndigo,
+                  ),
+                ),
+                title: Text(
+                  session!.displayName,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
+                ),
+                subtitle: Text(
+                  session!.isGuest
+                      ? 'Guest mode • ${session!.photographerType}'
+                      : '${session!.photographerType}${session!.city.isNotEmpty ? ' • ${session!.city}' : ''}',
+                  style: textTheme.bodySmall,
+                ),
+                trailing: TextButton.icon(
+                  onPressed: onSignOut,
+                  icon: const Icon(Icons.logout_rounded, size: 17),
+                  label: Text(session!.isGuest ? 'Sign In' : 'Sign Out'),
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 18),
           GradientCard(
             colors: const [Color(0xFF1A1633), PhotoraColors.royalIndigo, PhotoraColors.peacockTeal],

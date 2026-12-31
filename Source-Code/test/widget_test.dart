@@ -5,12 +5,22 @@ import 'package:photora/models/law_topic.dart';
 import 'package:photora/models/scenario_check.dart';
 
 void main() {
-  testWidgets('Photora splash screen renders and transitions to tabs', (tester) async {
+  testWidgets('Photora flows from splash to login, guest, and main tabs', (tester) async {
     await tester.pumpWidget(const PhotoraApp());
     expect(find.text('Photora'), findsOneWidget);
     expect(find.text('Skip'), findsOneWidget);
 
     await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome back!'), findsOneWidget);
+    expect(find.text('Continue as Guest'), findsOneWidget);
+
+    await tester.tap(find.text('Continue as Guest'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Explore as Guest'), findsOneWidget);
+    await tester.tap(find.text('Enter Photora as Guest'));
     await tester.pumpAndSettle();
 
     expect(find.text('Home'), findsOneWidget);
