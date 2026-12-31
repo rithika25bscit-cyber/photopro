@@ -451,13 +451,13 @@ class _QuizScreenState extends State<QuizScreen> {
                 ),
               ),
               const SizedBox(height: 12),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                alignment: WrapAlignment.center,
                 children: [
                   _ResultChip(label: '$_score Correct', icon: Icons.check_circle_rounded),
-                  const SizedBox(width: 8),
                   _ResultChip(label: '$wrong Wrong', icon: Icons.cancel_rounded),
-                  const SizedBox(width: 8),
                   _ResultChip(label: '$_bestStreak Streak', icon: Icons.local_fire_department_rounded),
                 ],
               ),

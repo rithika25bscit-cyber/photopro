@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:photora/app.dart';
+import 'package:photora/data/legal_library_data.dart';
 import 'package:photora/data/photora_data.dart';
+import 'package:photora/data/real_life_situations.dart';
 import 'package:photora/models/law_topic.dart';
 import 'package:photora/models/scenario_check.dart';
 
@@ -55,5 +57,14 @@ void main() {
       subject: ShootSubject.architecture,
     );
     expect(verdict.status, LegalStatus.allowed);
+  });
+
+  test('Photora content datasets are populated and complete', () {
+    expect(PhotoraData.lawTopics.length, greaterThanOrEqualTo(15));
+    expect(PhotoraData.myths.length, greaterThanOrEqualTo(15));
+    expect(PhotoraData.quizQuestions.length, greaterThanOrEqualTo(10));
+    expect(RealLifeSituationsData.items.length, 15);
+    expect(LegalLibraryData.resources.length, 12);
+    expect(PhotoraData.lawCategories.length, 7); // All + 6 categories
   });
 }

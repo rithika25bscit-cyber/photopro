@@ -15,7 +15,6 @@ class AuthBackdrop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: PhotoraColors.voidBlack,
       body: Container(
         width: double.infinity,
         height: double.infinity,
@@ -29,62 +28,43 @@ class AuthBackdrop extends StatelessWidget {
         child: Stack(
           children: [
             Positioned(
-              left: -80,
-              top: -60,
-              child: _AuraOrb(
-                size: 270,
-                color: PhotoraColors.royalIndigo.withValues(alpha: 0.55),
+              left: -55,
+              top: -40,
+              child: Container(
+                width: 190,
+                height: 190,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: PhotoraColors.marigold.withValues(alpha: 0.2),
+                ),
               ),
             ),
             Positioned(
-              right: -75,
+              right: -60,
               top: 120,
-              child: _AuraOrb(
-                size: 290,
-                color: PhotoraColors.lotusPink.withValues(alpha: 0.42),
+              child: Container(
+                width: 220,
+                height: 220,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withValues(alpha: 0.14),
+                ),
               ),
             ),
             Positioned(
-              left: -40,
+              left: 30,
               bottom: -70,
-              child: _AuraOrb(
-                size: 260,
-                color: PhotoraColors.peacockTeal.withValues(alpha: 0.50),
-              ),
-            ),
-            Positioned(
-              right: 20,
-              bottom: 60,
-              child: _AuraOrb(
-                size: 190,
-                color: PhotoraColors.electricCyan.withValues(alpha: 0.25),
+              child: Container(
+                width: 210,
+                height: 210,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: PhotoraColors.peacockTeal.withValues(alpha: 0.22),
+                ),
               ),
             ),
             SafeArea(child: child),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _AuraOrb extends StatelessWidget {
-  const _AuraOrb({required this.size, required this.color});
-
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: [color, color.withValues(alpha: 0.0)],
-          ),
         ),
       ),
     );
@@ -102,28 +82,20 @@ class AuthBrandMark extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: PhotoraColors.auroraHero,
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(size * 0.3),
-        border: Border.all(
-          color: Colors.white.withValues(alpha: 0.45),
-          width: 1.4,
-        ),
         boxShadow: [
           BoxShadow(
-            color: PhotoraColors.lotusPink.withValues(alpha: 0.38),
-            blurRadius: 24,
+            color: Colors.black.withValues(alpha: 0.18),
+            blurRadius: 18,
             offset: const Offset(0, 8),
           ),
         ],
       ),
       child: Icon(
         Icons.camera_enhance_rounded,
-        color: Colors.white,
-        size: size * 0.5,
+        color: PhotoraColors.royalIndigo,
+        size: size * 0.52,
       ),
     );
   }

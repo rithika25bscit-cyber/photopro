@@ -3,38 +3,40 @@
 > **Platform:** Android & Web (Flutter, Material 3)  
 > **Tagline:** *Know your lens. Know your law. Shoot responsibly.*  
 > **Version:** `v1.0.0`  
-> **Status:** Complete offline-first prototype
+> **Design:** Purple, Pink, Blue & Orange Gradients with Frosted Glassmorphism (Light & Dark Mode)  
+> **Status:** Complete offline-first mobile app
 
 ---
 
 ## Overview
 
-**Photora** is a colourful, creative, offline-first Flutter application built to help photographers, vloggers, journalists, tourists, and everyday citizens understand **public photography laws, privacy ethics, and permit rules in India**.
+**Photora** is a colourful, creative, offline-first Flutter application built to help photographers, vloggers, journalists, students, tourists, and everyday citizens understand **public photography laws, privacy ethics, and permit rules in India**.
 
-Instead of dense legal PDFs, Photora uses vibrant India-inspired Material 3 gradients, color-coded status badges (**Allowed**, **Permit Needed**, **Consent Required**, **Restricted**), an interactive **"Can I Shoot Here?"** scenario checker, a gamified legal quiz, myth-vs-fact cards, and polite bilingual de-escalation scripts.
+Instead of dense legal PDFs, Photora pairs vibrant glassmorphic UI with plain-English **“In Simple Words”** summaries, relatable Indian examples, interactive checkers, awareness games, progress tracking, achievement badges, and safe lawful guidance.
 
 ---
 
 ## Key Features
 
-- **Colourful Home Hub:** Hero banner, interactive Quick Legal Pulse tiles, rotating **Law Byte** spotlight, Quick Action cards, and saved bookmarks preview.
-- **Searchable Rights & Laws Guide:** 12 curated Indian legal topics covering:
-  - Constitution of India — Article 19(1)(a) & 19(2)
-  - Right to Privacy — Article 21 (*K.S. Puttaswamy v. Union of India, 2017*)
-  - Streets, Parks & Public Markets
-  - ASI Monuments & Heritage Sites (*AMASR Rules, 1959*)
-  - Defence, Borders & Sensitive Sites (*Official Secrets Act, 1923*)
-  - Drones & Aerial Photography (*DGCA Drone Rules, 2021 — Digital Sky*)
-  - Railways, Metro & Airports
-  - Online Sharing, Privacy & Voyeurism (*IT Act Sec. 66E & BNS Sec. 77*)
-  - Photographing Children & Minors (*POCSO Act awareness*)
-  - Copyright & Freedom of Panorama (*Copyright Act, 1957 — Sec. 52(1)(t) & (u)*)
-  - Recording Police & Public Officials
-  - Wildlife Sanctuaries & Forests (*Wild Life (Protection) Act, 1972*)
-- **"Can I Shoot Here?" Scenario Checker:** Select Location + Purpose + Subject to get an instant color-coded verdict, legal citation, shutter checklist, and save checks offline.
-- **Quiz & Myth Busters:** 10-question interactive legal awareness quiz with local high-score tracking plus 8 expandable Myth vs. Fact cards.
-- **Field Toolkit & Pocket Rights Card:** High-contrast showable Pocket Rights Card, copyable polite de-escalation scripts (English & Hinglish), saved checks history, and official India helplines (`112`, `1930`, `181`, `1098`, `1363`).
-- **Light & Dark Themes:** Toggleable Material 3 light (warm ivory canvas) and dark (midnight indigo canvas) themes persisted via `SharedPreferences`.
+- **Animated Splash Screen:** Shifting gradient backdrop, bokeh orbs, floating Polaroid-style photography cards, custom vector camera logo with rotating aperture blades, shutter flash pulse, and `Skip` button.
+- **Auth & Guest Flow:** Gradient **Login**, **Sign Up** (with Responsible Photography Pledge), and **Guest Login** pages with offline session persistence via `SharedPreferences`.
+- **Modern Home Dashboard:**
+  - **Smart Search** with live autocomplete & trending topic chips searching both legal guides and real-life situations.
+  - **6 Colourful Categories Grid** (`Street`, `Public Events`, `Privacy`, `Social Media`, `Restrictions`, `Commercial`).
+  - **Daily Legal Awareness Tips** rotating by day-of-year with one-tap **Share Tip** copy sheet.
+  - **Quick Legal Pulse**, **Quiz Challenge** banner, **Field Tips** carousel, **Know Your Rights** banner, and **Profile** quick sheet.
+- **Rights & Laws Guide (15 Topics):** Plain-English explanations, real-life examples, legal citations, Do's/Don'ts, bookmarks, and **Mark Lesson as Complete** tracking — including dedicated rules for **Airports (BCAS/CISF)**, **Hospitals (Art. 21)**, **Railway Stations & Metro**, **Courtrooms & Polling Booths**, **Defence/OSA**, **DGCA Drones**, **ASI Monuments**, **POCSO/Minors**, **Copyright / Freedom of Panorama**, and **Wildlife**.
+- **“Can I Shoot Here?” Checker + 15 Real-Life Situations:** Instant color-coded verdict (`Allowed`, `Permit`, `Consent`, `Restricted`) plus 15 filterable everyday Indian scenarios.
+- **Interactive Play Tab (4 Modes):**
+  - **Legal Quiz** with live streak counter, shareable score card, high score tracking, and full answer review.
+  - **Myth vs Fact** deck with **15 myths**, decoded progress bar, and **Reveal All / Collapse All**.
+  - **“Legal or Illegal?”** rapid-fire 12-round photography awareness game.
+  - **“What Would You Do?” (WWYD)** 8-scenario ethical decision-making game with graduated points (`+10` / `+4` / `0`).
+- **Field Toolkit, Profile & Safety:**
+  - **Profile & Settings:** Member/Guest badge, live stats, **Dark Mode** switch, and 3 persisted **Notification** toggles (*Daily Legal Tips*, *Quiz Streak Reminders*, *Law & Safety Alerts*).
+  - **Progress Tracker:** Completed lessons mastery bar and timestamped quiz history.
+  - **Badges & Rewards:** 8 unlockable animated badges with XP tier progression.
+  - **Know Your Rights**, **Privacy & Consent Hub** (interactive pre-post checklist + bilingual consent card), **Help & Guidance** (5-step safe & lawful guide + solo shoot check-in text + FAQ), **Legal Reference Library** (12 verified `.gov.in` / `.nic.in` portals), **Polite De-Escalation Scripts**, and **Official India Helplines** (`112`, `1930`, `181`, `1098`, `1363`).
 
 ---
 
@@ -43,44 +45,10 @@ Instead of dense legal PDFs, Photora uses vibrant India-inspired Material 3 grad
 | Category | Technology |
 |---|---|
 | **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`material_ui`), custom Photora color system |
-| **Offline Persistence** | `shared_preferences` (bookmarks, saved checks, quiz high score, theme) |
+| **UI & Design** | Material 3 (`material_ui`), `BackdropFilter` Glassmorphism, Custom Gradients |
+| **Offline Persistence** | `shared_preferences` (accounts, session, bookmarks, checks, lessons, quiz history, theme, notifications) |
 | **Testing** | `flutter_test` |
 | **Version Control** | Git & GitHub (two-commit changelog progression) |
-
----
-
-## Project Structure
-
-```text
-.
-├── Source-Code/
-│   ├── lib/
-│   │   ├── main.dart
-│   │   ├── app.dart
-│   │   ├── theme/app_theme.dart
-│   │   ├── models/
-│   │   │   ├── law_topic.dart
-│   │   │   ├── scenario_check.dart
-│   │   │   └── quiz_item.dart
-│   │   ├── data/photora_data.dart
-│   │   ├── services/storage_service.dart
-│   │   ├── widgets/
-│   │   │   ├── gradient_card.dart
-│   │   │   ├── status_badge.dart
-│   │   │   └── law_detail_sheet.dart
-│   │   └── screens/
-│   │       ├── home_screen.dart
-│   │       ├── laws_screen.dart
-│   │       ├── checker_screen.dart
-│   │       ├── quiz_screen.dart
-│   │       └── toolkit_screen.dart
-│   └── test/widget_test.dart
-├── apk/
-├── assets/
-├── CHANGELOG.md
-└── README.md
-```
 
 ---
 
@@ -105,4 +73,4 @@ flutter build apk --release
 
 ## Legal Disclaimer
 
-Photora provides general educational awareness about public photography laws and ethics in India. It does not constitute formal legal advice. Local rules, ASI/forest notifications, and security advisories may change — always check official government portals or consult a qualified advocate for legal matters.
+Photora provides general educational awareness about public photography laws and ethics in India. It does not constitute formal legal advice. Local rules, ASI/forest notifications, and security advisories may change — always verify official government portals or consult a qualified advocate for legal matters.
