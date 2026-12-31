@@ -8,6 +8,7 @@ import '../models/user_session.dart';
 import '../theme/app_theme.dart';
 import '../widgets/achievements_section.dart';
 import '../widgets/gradient_card.dart';
+import '../widgets/help_guidance_section.dart';
 import '../widgets/know_your_rights_section.dart';
 import '../widgets/legal_library_section.dart';
 import '../widgets/privacy_consent_section.dart';
@@ -338,6 +339,8 @@ class ToolkitScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
+          const HelpGuidanceSection(),
+          const SizedBox(height: 22),
           const LegalLibrarySection(),
           const SizedBox(height: 14),
           Container(
