@@ -88,7 +88,11 @@ class ToolkitScreen extends StatelessWidget {
           ],
           const SizedBox(height: 18),
           GradientCard(
-            colors: const [Color(0xFF1A1633), PhotoraColors.royalIndigo, PhotoraColors.peacockTeal],
+            colors: const [
+              PhotoraColors.electricPurple,
+              PhotoraColors.neonPink,
+              PhotoraColors.oceanBlue,
+            ],
             padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

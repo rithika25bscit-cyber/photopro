@@ -4,6 +4,7 @@ import '../data/photora_data.dart';
 import '../models/law_topic.dart';
 import '../models/user_session.dart';
 import '../theme/app_theme.dart';
+import '../widgets/glass_surface.dart';
 import '../widgets/gradient_card.dart';
 import '../widgets/law_detail_sheet.dart';
 import '../widgets/status_badge.dart';
@@ -310,7 +311,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(18, 14, 18, 28),
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 108),
         children: [
           // Modern Profile & Brand Header
           Row(
@@ -461,11 +462,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           // Hero Banner
           GradientCard(
-            colors: const [
-              PhotoraColors.royalIndigo,
-              Color(0xFF9C27B0),
-              PhotoraColors.saffron,
-            ],
+            colors: PhotoraColors.heroGradient,
             padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -815,57 +812,53 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 18),
 
           // Rotating Law Byte Spotlight
-          Card(
-            child: InkWell(
-              borderRadius: BorderRadius.circular(22),
-              onTap: _nextByte,
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          GlassSurface(
+            borderRadius: 22,
+            padding: const EdgeInsets.all(18),
+            onTap: _nextByte,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
                   children: [
-                    Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                          decoration: BoxDecoration(
-                            color: PhotoraColors.peacockTeal.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: Text(
-                            'LAW BYTE • ${activeByte.tag}',
-                            style: const TextStyle(
-                              color: PhotoraColors.peacockTeal,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                        ),
-                        const Spacer(),
-                        const Icon(Icons.refresh_rounded, size: 18, color: PhotoraColors.peacockTeal),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${_byteIndex + 1}/${PhotoraData.lawBytes.length}',
-                          style: textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      activeByte.headline,
-                      style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      activeByte.detail,
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: colorScheme.onSurfaceVariant,
-                        height: 1.45,
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: PhotoraColors.oceanBlue.withValues(alpha: 0.16),
+                        borderRadius: BorderRadius.circular(999),
                       ),
+                      child: Text(
+                        'LAW BYTE • ${activeByte.tag}',
+                        style: const TextStyle(
+                          color: PhotoraColors.oceanBlue,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    const Icon(Icons.refresh_rounded, size: 18, color: PhotoraColors.oceanBlue),
+                    const SizedBox(width: 4),
+                    Text(
+                      '${_byteIndex + 1}/${PhotoraData.lawBytes.length}',
+                      style: textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),
-              ),
+                const SizedBox(height: 10),
+                Text(
+                  activeByte.headline,
+                  style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  activeByte.detail,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                    height: 1.45,
+                  ),
+                ),
+              ],
             ),
           ),
 

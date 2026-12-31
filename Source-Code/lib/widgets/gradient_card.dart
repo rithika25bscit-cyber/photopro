@@ -28,19 +28,19 @@ class GradientCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(borderRadius),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.24),
-          width: 1.1,
+          color: Colors.white.withValues(alpha: 0.26),
+          width: 1.2,
         ),
         boxShadow: [
           BoxShadow(
-            color: colors.first.withValues(alpha: 0.36),
-            blurRadius: 24,
+            color: colors.first.withValues(alpha: 0.30),
+            blurRadius: 20,
             offset: const Offset(0, 10),
           ),
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.28),
-            blurRadius: 16,
-            offset: const Offset(0, 6),
+            color: colors.last.withValues(alpha: 0.16),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
           ),
         ],
       ),

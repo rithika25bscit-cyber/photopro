@@ -191,7 +191,7 @@ class _LawsScreenState extends State<LawsScreen> {
                     ),
                   )
                 : ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(18, 4, 18, 24),
+                    padding: const EdgeInsets.fromLTRB(18, 4, 18, 108),
                     itemCount: topics.length,
                     itemBuilder: (context, index) {
                       final topic = topics[index];
