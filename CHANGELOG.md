@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [797d8ef] - 2026-12-31 13:11:00 IST
+
+- **Progression**: `06ee47b` --> `25f4110` --> `797d8ef`
+- **Old Commit Hash**: `06ee47b`
+- **New Commit Hash**: `797d8ef`
+- **Timestamp (IST)**: `2026-12-31 13:11:00 IST`
+- **Commit Message**: `feat(progress): add offline progress tracker with completed lessons and quiz history`
+
+### Progression Summary
+Added `QuizAttempt` model and extended `StorageService` with `SharedPreferences` persistence for **completed lessons** (`photora_completed_lessons_v1`) and **quiz history** (`photora_quiz_history_v1`, latest 15 attempts).
+Added a **Mark Lesson as Complete / Lesson Completed** toggle button inside `LawDetailSheet`, wired through `LawsScreen` and `PhotoraApp`.
+Created `ProgressTrackerSection` (`Source-Code/lib/widgets/progress_tracker_section.dart`) with a mastery progress banner, summary stats (`Lessons`, `Quizzes`, `Best Score`), timestamped quiz attempt history cards, and a **Clear** button, integrated inside `ToolkitScreen`.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All progress tracking models, persistence, and UI components were added inside `Source-Code/lib/`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
 ## [06ee47b] - 2026-12-31 13:09:30 IST
 
 - **Progression**: `db997bd` --> `df01222` --> `06ee47b`
