@@ -216,31 +216,115 @@ abstract final class PhotoraData {
     ),
     LawTopic(
       id: 'railways-metro',
-      title: 'Railways, Metro & Airports',
+      title: 'Railway Stations & Metro',
       category: 'Transit',
       status: LegalStatus.permitRequired,
-      citation: 'Indian Railways Guidelines & Metro / BCAS Security Rules',
+      citation: 'Indian Railways Guidelines & Metro Rail Security Rules',
       simpleSummary:
-          'Quick phone snaps might be tolerated at some stations, but professional shoots need Railway permission — and most Metros ban photography.',
+          'Quick phone snaps might be tolerated at some stations, but DSLR/tripod/commercial shoots need Railway permission — and most Metros ban photography.',
       realLifeExample:
-          'Don’t film airport security scanners or inside Metro trains; record your travel vlog intro outside the terminal instead.',
+          'Before filming a vlog with a tripod on a Chennai or Delhi railway platform, get permission from the PRO/DRM office; keep cameras away inside Metro trains.',
       summary:
-          'Casual smartphone snapshots on some railway platforms may be tolerated, but professional cameras, tripods, and commercial shoots require prior permission from the Divisional Railway Manager (DRM). Most Metro systems strictly prohibit photography on trains and platforms, and airports restrict photography at security checkpoints and immigration.',
+          'Casual smartphone snapshots on some railway platforms may be tolerated, but professional cameras, tripods, and commercial shoots require prior permission from the Divisional Railway Manager (DRM). Most Metro systems strictly prohibit photography on trains and platforms.',
       dos: [
-        'Obtain formal permission from Railways PRO/DRM for DSLR or film shoots.',
+        'Obtain formal permission from Railways PRO/DRM for DSLR, tripod, or film shoots.',
         'Check city-specific Metro signage before raising a camera.',
-        'Put cameras away at airport security, customs, and immigration lanes.',
+        'Stay behind yellow safety lines on platforms at all times.',
       ],
       donts: [
-        'Do not film security scanners, X-ray monitors, or boarding gate checks.',
-        'Do not stand near platform edges or cross tracks for dramatic angles.',
-        'Do not fly drones near railway lines or airport funnels.',
+        'Do not cross railway tracks or lean out of moving trains for dramatic angles.',
+        'Do not film security screening desks or staff without approval.',
+        'Do not fly drones near railway lines, yards, or overhead traction wires.',
       ],
       practicalTip:
           'For travel vlogs, capture your station narration outside the terminal building or inside approved public plazas.',
       icon: Icons.train_rounded,
       accentColor: PhotoraColors.amberCaution,
-      tags: ['railway', 'metro', 'airport', 'station', 'transit', 'permit'],
+      tags: ['railway', 'station', 'train', 'metro', 'transit', 'permit'],
+    ),
+    LawTopic(
+      id: 'airports-bcas',
+      title: 'Airports & Security Checkpoints',
+      category: 'Transit',
+      status: LegalStatus.restricted,
+      citation: 'BCAS / CISF Aviation Security Guidelines & DGCA Rules',
+      simpleSummary:
+          'Never film airport security checks, immigration, customs, or X-ray screens. Always check signage before taking casual terminal photos.',
+      realLifeExample:
+          'A quick selfie at the departure coffee shop is usually fine, but recording CISF frisking lanes, boarding security gates, or runways can get you stopped.',
+      summary:
+          'Indian airports enforce strict aviation security rules managed by BCAS and CISF. Photography and videography are strictly restricted at security hold areas, frisking booths, X-ray monitors, immigration counters, customs zones, and airside/runway areas. Commercial filming inside terminals requires formal airport operator permission.',
+      dos: [
+        'Keep your phone and camera stowed during security screening and immigration.',
+        'Obey CISF/airport staff directions immediately if asked to stop recording.',
+        'Apply in advance with the airport operator for commercial or press shoots.',
+      ],
+      donts: [
+        'Never photograph X-ray baggage monitors, security officers on duty, or radar gear.',
+        'Never fly drones within airport funnel/red zones without Central Govt approval.',
+        'Never film boarding passes with visible QR codes or personal booking details.',
+      ],
+      practicalTip:
+          'If you love aviation photography, shoot aircraft from designated public viewing spots outside the terminal perimeter — and avoid airport radar installations.',
+      icon: Icons.local_airport_rounded,
+      accentColor: PhotoraColors.crimsonRestricted,
+      tags: ['airport', 'flight', 'cisf', 'bcas', 'security', 'immigration', 'restricted'],
+    ),
+    LawTopic(
+      id: 'hospitals-medical',
+      title: 'Hospitals & Medical Spaces',
+      category: 'Privacy',
+      status: LegalStatus.restricted,
+      citation: 'Article 21 (Patient Privacy & Confidentiality Norms)',
+      simpleSummary:
+          'Hospitals protect sick and stressed people. Never click patients, wards, ICUs, or medical charts without clear hospital and patient permission.',
+      realLifeExample:
+          'If you are doing a health-awareness video or news story, ask the hospital’s PRO/admin for written clearance and blur patient faces unless they consent.',
+      summary:
+          'Hospitals, clinics, ICUs, diagnostic labs, and emergency rooms are high-privacy spaces where patients have a strong expectation of dignity and confidentiality under Article 21. Unconsented recording of patients, grieving families, or medical records can violate privacy rights and hospital security rules.',
+      dos: [
+        'Request written permission from hospital administration/PRO before filming.',
+        'Get explicit consent from any patient or attendant before showing their face.',
+        'Keep cameras turned off inside ICUs, wards, and waiting areas.',
+      ],
+      donts: [
+        'Never photograph accident victims, emergency patients, or medical reports.',
+        'Never record doctors or staff during urgent care without interrupting or invading privacy.',
+        'Never post a hospital patient’s photo on social media for sympathy or clicks.',
+      ],
+      practicalTip:
+          'If you need to document an issue regarding your own care, ask politely for official written bills/reports instead of filming other patients in the ward.',
+      icon: Icons.local_hospital_rounded,
+      accentColor: PhotoraColors.neonPink,
+      tags: ['hospital', 'clinic', 'patient', 'icu', 'medical', 'privacy', 'restricted'],
+    ),
+    LawTopic(
+      id: 'courtrooms-govt-restricted',
+      title: 'Courtrooms, Polling & Restricted Places',
+      category: 'Security',
+      status: LegalStatus.restricted,
+      citation: 'Court Rules, Election Commission Norms & Official Secrets Act',
+      simpleSummary:
+          'Some places strictly ban cameras — like courtrooms, voting booths, police lock-ups, nuclear sites, and military bases.',
+      realLifeExample:
+          'You cannot take photos inside an active courtroom or snap your ballot inside a polling booth; always obey posted "No Photography" signs.',
+      summary:
+          'Certain public institutions enforce strict photography bans to protect fair trials, secret ballots, investigations, and national security. Courtrooms prohibit recording without judicial permission; polling booths forbid photographing votes; and sensitive government, nuclear, space, and defence facilities remain strictly restricted.',
+      dos: [
+        'Look for entry boards at courts, government offices, and high-security buildings.',
+        'Switch phones to silent and keep cameras inside your bag inside restricted premises.',
+        'Seek formal registry or press accreditation when covering official proceedings.',
+      ],
+      donts: [
+        'Never photograph inside voting booths or show ballot/EVM screens.',
+        'Never record active court hearings or police lock-ups without official permission.',
+        'Never bypass barricades or security gates marked "Restricted Area".',
+      ],
+      practicalTip:
+          'Exterior shots of famous heritage court buildings or public plazas may be allowed from outside the gate — ask the gate guard briefly if you are unsure.',
+      icon: Icons.no_photography_rounded,
+      accentColor: PhotoraColors.crimsonRestricted,
+      tags: ['court', 'courtroom', 'polling', 'voting', 'restricted', 'lockup', 'security'],
     ),
     LawTopic(
       id: 'it-act-voyeurism',
