@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [db997bd] - 2026-12-31 13:08:00 IST
+
+- **Progression**: `6285c98` --> `d4db694` --> `db997bd`
+- **Old Commit Hash**: `6285c98`
+- **New Commit Hash**: `db997bd`
+- **Timestamp (IST)**: `2026-12-31 13:08:00 IST`
+- **Commit Message**: `feat(game): add Legal or Illegal rapid-fire photography awareness game`
+
+### Progression Summary
+Created `LegalOrIllegalGame` (`Source-Code/lib/widgets/legal_or_illegal_game.dart`) featuring 12 rapid-fire Indian photography scenarios with big **LEGAL** and **ILLEGAL** decision buttons, progress bar, live score, and `🔥` streak counter.
+Added instant glassmorphic verdict feedback explaining the exact reason and legal citation after each choice, plus a final score card with rank badge (`Legal Lens Master!`, `Smart Street Shooter!`) and **Share Result** clipboard copy.
+Integrated the game as a third mode (`Quiz` | `Myths` | `Game`) inside `QuizScreen`'s `SegmentedButton`.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All game code and QuizScreen tab wiring were added inside `Source-Code/lib/`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
 ## [6285c98] - 2026-12-31 13:06:30 IST
 
 - **Progression**: `ea33be8` --> `146859b` --> `6285c98`
