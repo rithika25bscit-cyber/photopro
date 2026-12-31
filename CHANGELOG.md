@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2cf1960] - 2026-12-31 13:22:00 IST
+
+- **Progression**: `f840a9a` --> `81d099d` --> `2cf1960`
+- **Old Commit Hash**: `f840a9a`
+- **New Commit Hash**: `2cf1960`
+- **Timestamp (IST)**: `2026-12-31 13:22:00 IST`
+- **Commit Message**: `fix(android): update namespace, applicationId, and MainActivity package to com.example.photora`
+
+### Progression Summary
+Updated Android `namespace` and `applicationId` in `Source-Code/android/app/build.gradle.kts` from `com.example.rainwater_calculator` to `com.example.photora`.
+Moved `MainActivity.kt` to `com/example/photora/MainActivity.kt` and updated its Kotlin package declaration to match.
+Checked the local toolchain (`flutter`, `dart`, `java`, `javac`, `adb`): all are missing on this machine, so the release `.apk` could not be compiled here.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+Only Android configuration and package files were updated for this commit.
+APK compilation requires installing Flutter SDK, Android SDK, and JDK 17 locally or running the build in CI.
+
+---
+
 ## [f840a9a] - 2026-12-31 13:18:30 IST
 
 - **Progression**: `2689383` --> `f434e91` --> `f840a9a`
