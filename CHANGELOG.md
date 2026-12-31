@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2dc452e] - 2026-12-31 12:59:00 IST
+
+- **Progression**: `802be8a` --> `f8a2cfa` --> `2dc452e`
+- **Old Commit Hash**: `802be8a`
+- **New Commit Hash**: `2dc452e`
+- **Timestamp (IST)**: `2026-12-31 12:59:00 IST`
+- **Commit Message**: `feat(content): add 15 interactive Myth vs Fact cards and 6 colourful categories`
+
+### Progression Summary
+Expanded `PhotoraData.myths` from 8 to **15 Myth vs. Fact examples** covering children/minors, airports, Metros, hospitals, polling booths, social media reposting, and wildlife GPS metadata.
+Upgraded the Myth vs. Fact tab in `QuizScreen` into an interactive glassmorphic deck with a live **X / 15 DECODED** progress tracker, **Reveal All / Collapse All** button, and smooth `AnimatedCrossFade` reveals.
+Replaced the Home category row with a vibrant 2-column grid of **6 Colourful Categories** (`Street`, `Public Events`, `Privacy`, `Social Media`, `Restrictions`, `Commercial`) and updated `LawsScreen` filter logic to map each category accurately.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All Myth vs. Fact and category updates were applied directly in `Source-Code/lib/`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
 ## [802be8a] - 2026-12-31 12:34:00 IST
 
 - **Progression**: `79dd7b0` --> `4390ea1` --> `802be8a`
