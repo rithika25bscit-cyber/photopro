@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a8f0ba6] - 2026-12-31 11:42:00 IST
+
+- **Progression**: `84ebc4b` --> `2ba9987` --> `a8f0ba6`
+- **Old Commit Hash**: `84ebc4b`
+- **New Commit Hash**: `a8f0ba6`
+- **Timestamp (IST)**: `2026-12-31 11:42:00 IST`
+- **Commit Message**: `feat(ui): add animated gradient splash screen with camera logo`
+
+### Progression Summary
+Created `SplashScreen` with a smoothly shifting India-inspired gradient background, pulsing bokeh orbs, and four floating Polaroid-style animated photography cards (`Heritage`, `Streets`, `Nature`, `Aerial`).
+Added a custom `CustomPainter` camera logo with rotating teal aperture blades, elastic entrance animation, pulsing concentric rings, and a subtle shutter-flash pulse.
+Wired `SplashScreen` into `PhotoraApp` with a smooth `AnimatedSwitcher` fade transition, animated loading progress bar, and a `Skip` button for instant navigation.
+Updated `test/widget_test.dart` to verify the splash screen renders and transitions cleanly to the five navigation tabs when skipped.
+
+### Keylogger Report
+The active session keylogger log in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All splash screen code, custom vector painting, and transitions were implemented directly in `Source-Code/lib/`.
+Flutter SDK is not installed in this environment, so widget tests and analyzer checks were not run locally.
+
+---
+
 ## [84ebc4b] - 2026-12-31 11:41:00 IST
 
 - **Progression**: `9942621` --> `84ebc4b`
