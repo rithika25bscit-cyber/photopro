@@ -5,6 +5,9 @@ import '../data/photora_data.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass_surface.dart';
 import '../widgets/gradient_card.dart';
+import '../widgets/legal_or_illegal_game.dart';
+
+enum _PlayMode { quiz, myths, game }
 
 class QuizScreen extends StatefulWidget {
   const QuizScreen({
@@ -23,7 +26,7 @@ class QuizScreen extends StatefulWidget {
 }
 
 class _QuizScreenState extends State<QuizScreen> {
-  late bool _showQuiz;
+  late _PlayMode _mode;
   int _currentIndex = 0;
   int? _selectedOption;
   int _score = 0;
@@ -37,14 +40,14 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   void initState() {
     super.initState();
-    _showQuiz = widget.showQuizFirst;
+    _mode = widget.showQuizFirst ? _PlayMode.quiz : _PlayMode.myths;
   }
 
   @override
   void didUpdateWidget(covariant QuizScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.showQuizFirst != oldWidget.showQuizFirst) {
-      setState(() => _showQuiz = widget.showQuizFirst);
+      setState(() => _mode = widget.showQuizFirst ? _PlayMode.quiz : _PlayMode.myths);
     }
   }
 
@@ -122,14 +125,20 @@ class _QuizScreenState extends State<QuizScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      _showQuiz ? 'Legal Quiz' : 'Myth Busters',
+                      _mode == _PlayMode.quiz
+                          ? 'Legal Quiz'
+                          : _mode == _PlayMode.myths
+                              ? 'Myth Busters'
+                              : 'Legal or Illegal?',
                       style: textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w900),
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      _showQuiz
+                      _mode == _PlayMode.quiz
                           ? 'High Score: ${widget.highScore}/${PhotoraData.quizQuestions.length}'
-                          : 'Tap any myth to reveal the real legal fact',
+                          : _mode == _PlayMode.myths
+                              ? 'Tap any myth to reveal the real legal fact'
+                              : 'Rapid-fire Indian photography awareness game',
                       style: textTheme.bodySmall?.copyWith(color: colorScheme.onSurfaceVariant),
                     ),
                   ],
@@ -159,27 +168,34 @@ class _QuizScreenState extends State<QuizScreen> {
             ],
           ),
           const SizedBox(height: 16),
-          SegmentedButton<bool>(
+          SegmentedButton<_PlayMode>(
             segments: const [
-              ButtonSegment<bool>(
-                value: true,
-                icon: Icon(Icons.quiz_rounded),
+              ButtonSegment<_PlayMode>(
+                value: _PlayMode.quiz,
+                icon: Icon(Icons.quiz_rounded, size: 17),
                 label: Text('Quiz'),
               ),
-              ButtonSegment<bool>(
-                value: false,
-                icon: Icon(Icons.auto_awesome_rounded),
-                label: Text('Myth vs Fact'),
+              ButtonSegment<_PlayMode>(
+                value: _PlayMode.myths,
+                icon: Icon(Icons.auto_awesome_rounded, size: 17),
+                label: Text('Myths'),
+              ),
+              ButtonSegment<_PlayMode>(
+                value: _PlayMode.game,
+                icon: Icon(Icons.sports_esports_rounded, size: 17),
+                label: Text('Game'),
               ),
             ],
-            selected: {_showQuiz},
-            onSelectionChanged: (values) => setState(() => _showQuiz = values.first),
+            selected: {_mode},
+            onSelectionChanged: (values) => setState(() => _mode = values.first),
           ),
           const SizedBox(height: 20),
-          if (_showQuiz)
+          if (_mode == _PlayMode.quiz)
             _finished ? _buildResultCard(textTheme) : _buildQuestionCard(textTheme, colorScheme)
+          else if (_mode == _PlayMode.myths)
+            ..._buildMythCards(textTheme, colorScheme)
           else
-            ..._buildMythCards(textTheme, colorScheme),
+            const LegalOrIllegalGame(),
         ],
       ),
     );
