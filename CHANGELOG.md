@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [84ebc4b] - 2026-12-31 11:41:00 IST
+
+- **Progression**: `9942621` --> `84ebc4b`
+- **Old Commit Hash**: `9942621`
+- **New Commit Hash**: `84ebc4b`
+- **Timestamp (IST)**: `2026-12-31 11:41:00 IST`
+- **Commit Message**: `feat(photora): build colourful public photography legal awareness app for India`
+
+### Progression Summary
+Replaced the starter RainWater template with **Photora**, a colourful Material 3 Flutter app for public photography legal awareness in India.
+Added 12 curated Indian legal topics, an interactive "Can I Shoot Here?" scenario checker, a 10-question quiz, 8 myth-vs-fact cards, and a field toolkit with polite bilingual scripts and emergency helplines.
+Implemented offline-first persistence via `SharedPreferences` for bookmarks, saved scenario checks, quiz high score, and light/dark theme preference.
+Updated app branding in `pubspec.yaml`, Android manifest, web metadata, `test/widget_test.dart`, and `README.md`, and removed the four unused starter screens.
+
+### Keylogger Report
+An active session log file (`setup/keylogger/Windows/logs/2026-12-31__11-30-40.log`) was detected as untracked and excluded from Git commits.
+All code generation and file updates for Photora were applied directly inside `Source-Code/` and documented in `README.md`.
+Flutter SDK is not installed in this environment, so `flutter analyze`, `flutter test`, and APK builds were not run locally.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
