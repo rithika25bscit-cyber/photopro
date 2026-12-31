@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c6a33a9] - 2026-12-31 11:44:00 IST
+
+- **Progression**: `a8f0ba6` --> `4eb5aae` --> `c6a33a9`
+- **Old Commit Hash**: `a8f0ba6`
+- **New Commit Hash**: `c6a33a9`
+- **Timestamp (IST)**: `2026-12-31 11:44:00 IST`
+- **Commit Message**: `feat(auth): add login, signup, and guest login pages with offline session`
+
+### Progression Summary
+Added vibrant, cohesive **Login**, **Sign Up**, and **Guest Login** screens under `Source-Code/lib/screens/auth/` sharing a colourful `AuthBackdrop` gradient wrapper.
+Implemented offline-first `UserSession` and `LocalAccount` models in `StorageService` using `SharedPreferences` for account registration, login validation, remember-me persistence, and guest mode.
+Wired the auth flow into `PhotoraApp` (`SplashScreen` → `Login / Signup / Guest` → Main App Shell), personalized the `HomeScreen` greeting, and added a profile/sign-out card in `ToolkitScreen`.
+Updated `test/widget_test.dart` to verify the full Splash → Login → Guest → 5-tab navigation flow.
+
+### Keylogger Report
+The active session keylogger log in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All authentication screens, models, storage methods, and tests were implemented inside `Source-Code/`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
 ## [a8f0ba6] - 2026-12-31 11:42:00 IST
 
 - **Progression**: `84ebc4b` --> `2ba9987` --> `a8f0ba6`
