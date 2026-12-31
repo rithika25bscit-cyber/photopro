@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2689383] - 2026-12-31 13:17:00 IST
+
+- **Progression**: `e0d241e` --> `0f0ccd3` --> `2689383`
+- **Old Commit Hash**: `e0d241e`
+- **New Commit Hash**: `2689383`
+- **Timestamp (IST)**: `2026-12-31 13:17:00 IST`
+- **Commit Message**: `feat(help): add Help and Guidance section with safe and lawful next steps`
+
+### Progression Summary
+Created `HelpGuidanceSection` (`Source-Code/lib/widgets/help_guidance_section.dart`) featuring a clear **5-step Safe & Lawful Guide** (*Pause & lower camera*, *Verify zone type*, *State purpose & ID*, *Cooperate with lawful directions*, *Seek official help*).
+Added a one-tap copyable **Solo Shoot Check-In Text** for sharing your location with family or friends, plus an interactive **Quick Help FAQ** accordion answering common real-world questions.
+Integrated `HelpGuidanceSection` inside `ToolkitScreen` right above the Legal Reference Library.
+
+### Keylogger Report
+Active session log files in `setup/keylogger/Windows/logs/` remained excluded from Git commits.
+All help and guidance UI components were added inside `Source-Code/lib/`.
+Flutter SDK is not installed in this environment, so `flutter analyze` and `flutter test` were not run locally.
+
+---
+
 ## [e0d241e] - 2026-12-31 13:15:30 IST
 
 - **Progression**: `97bf378` --> `e0d241e`
